@@ -98,4 +98,4 @@ npm run docs:api
 
 - Docs: https://herreran903.github.io/docs-medai/
 - App: https://medai-frontend-seven.vercel.app/
-- Backend repository: https://github.com/Herreran903/medai-backend
+- Backend repository: https://github.com/Herreran903/medai-api
