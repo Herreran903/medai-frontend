@@ -24,7 +24,7 @@ as explained below.
 The last three models show up in grey unless `NEXT_PUBLIC_BACKEND_URL` points to a running backend.
 With one of them selected, the note is sent to that backend.
 
-[backend]: https://github.com/Herreran903/medai-backend
+[backend]: https://github.com/Herreran903/medai-api
 
 ## How it works
 
