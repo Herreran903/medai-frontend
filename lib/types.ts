@@ -8,7 +8,7 @@ export type Entity = {
   end: number;
 };
 
-/** Answer of the MedAI backend, used only when NEXT_PUBLIC_BACKEND_URL is set. */
+/** Answer of the MedAI backend, used only when NEXT_PUBLIC_MODELS_URL is set. */
 export type ExtractAck = {
   id: string;
   result?: { text: string; entities: Entity[] } | null;

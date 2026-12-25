@@ -2,12 +2,12 @@ import type { Entity, ExtractAck } from "./types";
 
 /**
  * Optional MedAI backend. The heavier models need a server, so they only show up when
- * NEXT_PUBLIC_BACKEND_URL points to one.
+ * NEXT_PUBLIC_MODELS_URL points to one.
  */
 
 export type RemoteModel = "lstm_crf" | "transformer" | "llm";
 
-const base = process.env.NEXT_PUBLIC_BACKEND_URL;
+const base = process.env.NEXT_PUBLIC_MODELS_URL;
 
 export const hasBackend = Boolean(base);
 

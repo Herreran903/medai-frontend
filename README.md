@@ -21,7 +21,7 @@ demonstration, not a medical device.
 Both columns were measured on the 35 test notes of the thesis. The browser versions know fewer words on purpose,
 as explained below.
 
-The last three models show up in grey unless `NEXT_PUBLIC_BACKEND_URL` points to a running backend.
+The last three models show up in grey unless `NEXT_PUBLIC_MODELS_URL` points to a running backend.
 With one of them selected, the note is sent to that backend.
 
 [backend]: https://github.com/Herreran903/medai-api
@@ -60,7 +60,7 @@ than four digits never get out. Do not publish a vocabulary that has not gone th
 
 Both are optional.
 
-- `NEXT_PUBLIC_BACKEND_URL`: address of a MedAI backend, to use the other three models.
+- `NEXT_PUBLIC_MODELS_URL`: address of a MedAI backend, to use the other three models.
 - `NEXT_PUBLIC_APP_URL`: public address of this app, used in its metadata.
 
 ## Licenses
