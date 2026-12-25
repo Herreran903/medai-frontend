@@ -1,19 +1,136 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f9fafb;
-  --foreground: #171717;
+@theme inline {
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --color-wall: #ffffff;
+  --color-mist: #dfecea;
+  --color-screen: #f1f7f6;
+  --color-paper: #ffffff;
+  --color-ink: #16343a;
+  --color-soft: #54707a;
+  --color-line: #d5e2e0;
+  --color-teal: #0b6b69;
+  --color-teal-deep: #084f4e;
+  --color-coral: #f08a7b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* One highlighter per group, used both in the note and in the values. */
+[data-group="ventilador"] {
+  --mark: #bfe8dd;
+  --deep: #0b6b69;
+}
+[data-group="gases"] {
+  --mark: #c5e3f6;
+  --deep: #1c678f;
+}
+[data-group="signos"] {
+  --mark: #fdd1c8;
+  --deep: #ab4335;
+}
+[data-group="paciente"] {
+  --mark: #fbe7a6;
+  --deep: #7d5b0c;
+}
+[data-group="diagnostico"] {
+  --mark: #d8ecbf;
+  --deep: #4d7120;
+}
+
+html {
+  background: var(--color-wall);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-teal-deep);
+  background: var(--color-mist);
+  transition:
+    transform 0.1s,
+    background-color 0.15s;
+  &:hover:not(:disabled) {
+    background: #d0e3df;
+  }
+  &:active:not(:disabled) {
+    transform: translateY(1.5px);
+  }
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+@utility button-main {
+  color: #fff;
+  background: var(--color-teal);
+  &:hover:not(:disabled) {
+    background: var(--color-teal-deep);
+  }
+}
+
+/* Names in a row, with a line under the one that is open. */
+@utility tab {
+  position: relative;
+  padding: 9px 0;
+  font-weight: 560;
+  white-space: nowrap;
+  color: var(--color-soft);
+  transition: color 0.15s;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--color-teal);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  &:hover {
+    color: var(--color-ink);
+  }
+  &[aria-pressed="true"] {
+    color: var(--color-ink);
+    &::after {
+      transform: none;
+    }
+  }
+}
+
+@utility thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #b9cccb transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
 }
