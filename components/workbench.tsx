@@ -10,7 +10,7 @@ import type { Entity, Note } from "@/lib/types";
 import DataTable from "./data-table";
 import Logo from "./logo";
 import ManyNotes from "./many-notes";
-import ModelPicker from "./model-picker";
+import ModelPicker, { ModelList } from "./model-picker";
 import Monitor from "./monitor";
 import NoteList, { NoteBar } from "./note-list";
 import NoteSheet from "./note-sheet";
@@ -219,29 +219,21 @@ export default function Workbench() {
       <header
         className={`bg-bar grid shrink-0 grid-cols-[1fr_auto] text-white lg:h-[60px] ${columns}`}
       >
-        <h1 className="flex items-center px-6 max-xl:px-8 max-lg:h-14 max-sm:px-5">
+        <h1 className="flex items-center px-6 max-xl:px-8 max-lg:h-14 max-sm:px-5 xl:col-span-2">
           <Logo />
         </h1>
-        <div className="flex max-xl:hidden">
-          <button type="button" onClick={create} className="bar-item pl-8!">
-            Nueva nota
-          </button>
-          <button type="button" onClick={pickFiles} className="bar-item">
-            Subir archivos
-          </button>
-        </div>
         <div className="contents lg:flex">
           <ViewSwitch view={view} onChange={setView} />
-          <div className="flex lg:ml-auto">
+          <div className="flex items-stretch pr-5 max-sm:pr-4 lg:ml-auto">
             <ModelPicker model={model} onChange={setModel} />
             <button
               type="button"
               disabled={!ready.length}
               onClick={() => downloadExcel(ready.map((n) => ({ ...n, entities: n.entities! })))}
-              className="bar-item max-sm:pr-5"
-              title={comparing ? "Todas las notas en Excel" : "Esta nota en Excel"}
+              className="button button-bar self-center max-xl:ml-2 max-sm:ml-0 max-sm:px-3"
+              title={comparing ? "Todas las notas" : "Solo esta nota"}
             >
-              Descargar
+              Descargar<span className="max-sm:hidden"> en Excel</span>
             </button>
           </div>
         </div>
@@ -266,9 +258,20 @@ export default function Workbench() {
           comparing ? "xl:grid-cols-[232px_minmax(0,1fr)]" : columns
         }`}
       >
-        <NoteList notes={notes} open={list.open} onOpen={show} onRemove={remove} />
+        <NoteList {...list} onRemove={remove}>
+          <ModelList model={model} onChange={setModel} />
+        </NoteList>
         {comparing ? (
           <section aria-label="Comparación de notas" className="flex min-h-0 flex-col">
+            {own.length < 2 && (
+              <p className="bg-screen shrink-0 px-8 pt-4 text-[16px] leading-snug max-sm:px-5">
+                {own.length ? "Aquí solo hay una nota. " : "Estas son las de ejemplo. "}
+                <button type="button" onClick={pickFiles} className="link">
+                  {own.length ? "Sube más" : "Sube varias tuyas"}
+                </button>{" "}
+                y quedan una al lado de la otra.
+              </p>
+            )}
             <Alerts items={alerts} />
             <ManyNotes notes={compared} onOpen={show} onEdit={edit} onRemove={remove} />
           </section>
@@ -349,7 +352,7 @@ function Alerts({ items }: { items: string[] }) {
   return (
     <div
       role="alert"
-      className="mx-8 mt-3 shrink-0 space-y-1 text-[15px] leading-snug font-[560] text-[#a33a2c] max-sm:mx-5"
+      className="mx-8 my-3 shrink-0 space-y-1 text-[15px] leading-snug font-[560] text-[#a33a2c] max-sm:mx-5"
     >
       {items.map((text) => (
         <p key={text}>{text}</p>

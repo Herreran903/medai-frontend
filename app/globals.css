@@ -4,11 +4,11 @@
   --font-sans: var(--font-archivo), system-ui, sans-serif;
   --color-wall: #ffffff;
   --color-screen: #dbe8f0;
-  --color-side: #ece7e4;
-  --color-bar: #6f1d2b;
+  --color-side: #e4ebe5;
+  --color-bar: #1a5c49;
   --color-paper: #ffffff;
-  --color-ink: #241c1d;
-  --color-soft: #635759;
+  --color-ink: #1a2622;
+  --color-soft: #53625b;
   --color-line: #d3dfe3;
   --color-rule: #bccfda;
 }
@@ -59,39 +59,76 @@ button:disabled {
   outline-offset: 2px;
 }
 
-/* A word on the top bar, as tall as the bar. */
-@utility bar-item {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 18px;
+/* One of the ways to see the data. The open one has the colour of its panel and does not react. */
+@utility tab {
+  padding: 0 20px;
   font-size: 16px;
   font-weight: 460;
   white-space: nowrap;
-  &:hover:not(:disabled) {
-    background-color: rgb(255 255 255 / 0.12);
+  &:hover {
+    background: rgb(255 255 255 / 0.1);
   }
-  &:disabled {
-    opacity: 0.45;
+  &[aria-pressed="true"] {
+    color: var(--color-ink);
+    background: var(--color-screen);
+  }
+}
+
+/* A row of the side list. The chosen one is as white as the sheet. */
+@utility side-row {
+  display: block;
+  width: 100%;
+  padding-inline: 24px 12px;
+  text-align: left;
+  &:hover {
+    background: rgb(255 255 255 / 0.5);
+  }
+  &[aria-current="true"],
+  &[aria-pressed="true"] {
+    background: var(--color-paper);
   }
 }
 
 @utility button {
   height: 40px;
   padding: 0 18px;
+  border-radius: 3px;
+  font-size: 16px;
   font-weight: 500;
+  white-space: nowrap;
   color: #fff;
   background: var(--color-bar);
-  &:hover {
-    background: var(--color-ink);
+  &:hover:not(:disabled) {
+    background: #124435;
+  }
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+/* The second choice next to a button. */
+@utility button-soft {
+  color: var(--color-ink);
+  background: #cbd9cf;
+  &:hover:not(:disabled) {
+    background: #bccec2;
+  }
+}
+
+/* An action on the bar, darker than it. */
+@utility button-bar {
+  height: 36px;
+  padding: 0 14px;
+  background: #124435;
+  &:hover:not(:disabled) {
+    background: #0c3428;
   }
 }
 
 @utility link {
-  height: 40px;
+  font-weight: 560;
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
   &:hover {
     text-decoration-thickness: 2px;
   }
@@ -99,7 +136,7 @@ button:disabled {
 
 @utility thin-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #b5b0ae transparent;
+  scrollbar-color: #adb9b2 transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

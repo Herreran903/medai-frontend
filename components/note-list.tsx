@@ -24,47 +24,59 @@ export default function NoteList({
   notes,
   open,
   onOpen,
+  onNew,
+  onFiles,
   onRemove,
-}: Omit<Props, "onNew" | "onFiles">) {
+  children,
+}: Props & { children: React.ReactNode }) {
   return (
-    <aside
-      aria-label="Notas"
-      className="thin-scroll bg-side min-h-0 overflow-y-auto pb-4 max-xl:hidden"
-    >
-      {split(notes).map((group) => (
-        <section key={group.title}>
-          <h2 className="text-soft px-6 pt-5 pb-2 text-[14px]">{group.title}</h2>
-          <ul>
-            {group.notes.map((note) => (
-              <li key={note.id} className="group relative">
-                <button
-                  type="button"
-                  aria-current={note.id === open}
-                  onClick={() => onOpen(note.id)}
-                  className="hover:bg-paper/50 aria-[current=true]:bg-paper block w-full py-2.5 pr-3 pl-6 text-left"
-                >
-                  <span className="block truncate text-[16px] leading-snug font-[540]">
-                    {note.name}
-                  </span>
-                  <span className="text-soft block truncate text-[14px] leading-snug">
-                    {note.text.slice(0, 90) || "Sin texto"}
-                  </span>
-                </button>
-                {!note.sample && (
+    <aside aria-label="Notas" className="bg-side flex min-h-0 flex-col max-xl:hidden">
+      <div className="grid shrink-0 gap-2 px-4 pt-4">
+        <button type="button" onClick={onNew} className="button">
+          Nueva nota
+        </button>
+        <button type="button" onClick={onFiles} className="button button-soft">
+          Subir varias notas
+        </button>
+        <p className="text-soft px-2 text-[13.5px]">En Word, PDF o TXT</p>
+      </div>
+      <div className="thin-scroll min-h-0 flex-1 overflow-y-auto">
+        {split(notes).map((group) => (
+          <section key={group.title}>
+            <h2 className="text-soft px-6 pt-4 pb-1.5 text-[14px]">{group.title}</h2>
+            <ul>
+              {group.notes.map((note) => (
+                <li key={note.id} className="group relative">
                   <button
                     type="button"
-                    onClick={() => onRemove(note.id)}
-                    aria-label={`Quitar ${note.name}`}
-                    className="text-soft hover:text-ink bg-paper absolute top-2.5 right-3 px-1.5 text-[14px] underline underline-offset-2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                    aria-current={note.id === open}
+                    onClick={() => onOpen(note.id)}
+                    className="side-row py-2.5"
                   >
-                    Quitar
+                    <span className="block truncate text-[16px] leading-snug font-[540]">
+                      {note.name}
+                    </span>
+                    <span className="text-soft block truncate text-[14px] leading-snug">
+                      {note.text.slice(0, 90) || "Sin texto"}
+                    </span>
                   </button>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+                  {!note.sample && (
+                    <button
+                      type="button"
+                      onClick={() => onRemove(note.id)}
+                      aria-label={`Quitar ${note.name}`}
+                      className="text-soft hover:text-ink bg-paper absolute top-2.5 right-3 px-1.5 text-[14px] underline underline-offset-2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                    >
+                      Quitar
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      {children}
     </aside>
   );
 }
@@ -93,13 +105,21 @@ export function NoteBar({ notes, open, onOpen, onNew, onFiles }: Omit<Props, "on
         </select>
         <Caret className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2" />
       </label>
-      <button type="button" onClick={onNew} className="hover:bg-paper/50 px-4 text-[16px]">
+      <button
+        type="button"
+        onClick={onNew}
+        className="hover:bg-paper/50 px-4 text-[16px] whitespace-nowrap max-sm:px-3"
+      >
         <span className="max-sm:hidden">Nueva nota</span>
         <span className="sm:hidden">Nueva</span>
       </button>
-      <button type="button" onClick={onFiles} className="hover:bg-paper/50 px-4 text-[16px]">
-        <span className="max-sm:hidden">Subir archivos</span>
-        <span className="sm:hidden">Subir</span>
+      <button
+        type="button"
+        onClick={onFiles}
+        className="hover:bg-paper/50 px-4 text-[16px] whitespace-nowrap max-sm:px-3"
+      >
+        <span className="max-sm:hidden">Subir varias notas</span>
+        <span className="sm:hidden">Subir varias</span>
       </button>
     </div>
   );

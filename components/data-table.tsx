@@ -32,7 +32,7 @@ export default function DataTable({ entities, activeType, onActive, onFind }: Pr
             <th className={`${head} pl-6 max-sm:pl-5`} colSpan={2}>
               Dato
             </th>
-            <th className={`${head} w-[46%] max-[1500px]:w-[52%] max-sm:hidden`}>Qué significa</th>
+            <th className={`${head} w-[46%] max-sm:hidden`}>Qué significa</th>
             <th className={head}>Valor</th>
             <th className={`${head} max-[1500px]:hidden`}>En la nota</th>
           </tr>

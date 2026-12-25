@@ -48,7 +48,7 @@ export async function readNoteFile(file: File): Promise<string> {
     if (text === null) throw new Error(failed(file));
     if (!text)
       throw new Error(
-        `${file.name} es una imagen, no tiene texto que se pueda leer. Escríbelo aquí.`
+        `${file.name} es una imagen, no tiene texto que se pueda leer. Escribe la nota o pégala.`
       );
     return text;
   }

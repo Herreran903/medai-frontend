@@ -16,11 +16,21 @@ export function Mark({ className }: { className?: string }) {
 const NAME =
   "M15.6 87.5V12.5H3.6V0H37.8L64.1 68.5L90.7 0H125.3V12.5H113.2V87.5H125.3V100H87.6V87.5H99.6V12.5L65.1 101H62.1L28 12.5V87.5H39V100H3.6V87.5ZM207.8 68.7H149.2Q150.5 78.3 156.9 84.3Q163.2 90.2 173 90.2Q187.3 90.2 195.7 78.7L207.8 84Q201.9 93.2 192.5 97.6Q183 102 172.8 102Q156.8 102 145.5 92.1Q134.1 82.1 134.1 65.2Q134.1 49.2 145.2 38.8Q156.2 28.5 170.5 28.5Q184.5 28.5 195.9 38.6Q207.3 48.7 207.8 68.7ZM193.7 58.7Q192.2 51.4 186.1 45.5Q179.9 39.5 170.9 39.5Q162.7 39.5 156.9 44.9Q151 50.3 149.7 58.7ZM304.9 87.9V100H278.7V89.8Q268.5 101.2 253.8 101.2Q240.3 101.2 230 91.9Q219.7 82.6 219.7 65.5Q219.7 48.3 230.3 38.4Q240.8 28.5 254.1 28.5Q268.2 28.5 278.7 39.7V12.1H265.3V0H292.4V87.9ZM234.3 65.1Q234.3 76.6 240.8 82.8Q247.3 89 256.4 89Q265.1 89 271.9 82.5Q278.7 76 278.7 64.5Q278.7 52.9 271.8 47Q264.8 41.1 256.2 41.1Q246.9 41.1 240.6 48.1Q234.3 55 234.3 65.1ZM375 64.8H339L331.3 87.5H343.5V100H304.1V87.5H316.2L343.5 11.3H331.3V0H382.5V11.3H370L398 87.5H409.2V100H370V87.5H382.5ZM371.2 53.1 357.9 11.3H356.6L342.8 53.1ZM423.5 87.5V12.5H412.7V0H449.5V12.5H438.6V87.5H449.5V100H412.7V87.5Z";
 
-/** The name is a drawing, so it looks the same on every computer. */
+/** The lungs stand on the same line as the letters and are as tall as them. */
 export default function Logo() {
   return (
-    <svg viewBox="0 -7 454 109" role="img" aria-label="MedAI" className="h-[24px]">
-      <path fill="currentColor" d={NAME} />
+    <svg
+      viewBox="0 -29 610 131"
+      role="img"
+      aria-label="MedAI"
+      className="h-[32px] max-sm:h-[27px]"
+      fill="currentColor"
+    >
+      <g transform="translate(-6.7 -31.5) scale(2.247)">
+        <path d={LUNG} />
+        <path d={LINES} />
+      </g>
+      <path transform="translate(156)" d={NAME} />
     </svg>
   );
 }

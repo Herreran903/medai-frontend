@@ -3,7 +3,7 @@
 const VIEWS = [
   { id: "monitor", name: "Monitor" },
   { id: "tabla", name: "Tabla" },
-  { id: "comparar", name: "Comparar" },
+  { id: "comparar", name: "Comparar notas" },
 ] as const;
 
 export type View = (typeof VIEWS)[number]["id"];
@@ -24,7 +24,7 @@ export default function ViewSwitch({
           type="button"
           aria-pressed={view === id}
           onClick={() => onChange(id)}
-          className="bar-item aria-pressed:bg-screen aria-pressed:text-ink max-lg:h-11 max-lg:flex-1"
+          className="tab max-lg:h-11 max-lg:flex-1 max-sm:px-2"
         >
           {name}
         </button>

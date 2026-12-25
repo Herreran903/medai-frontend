@@ -117,16 +117,15 @@ export default function NoteSheet({
       </div>
       {!text && (
         <div className="absolute inset-x-8 top-18 text-[16px] leading-snug max-sm:inset-x-5">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <button type="button" onClick={onPaste} className="button">
-              Pegar lo copiado
-            </button>
+          <button type="button" onClick={onPaste} className="button">
+            Pegar lo copiado
+          </button>
+          <p className="mt-5 max-w-[36ch]">
+            O{" "}
             <button type="button" onClick={onFiles} className="link">
-              Subir archivos
-            </button>
-          </div>
-          <p className="text-soft mt-4 max-w-[34ch]">
-            Pueden ser Word, PDF o TXT, varios a la vez. También sirve arrastrarlos hasta aquí.
+              sube una o varias notas
+            </button>{" "}
+            en Word, PDF o TXT. También puedes arrastrarlas hasta aquí.
           </p>
         </div>
       )}
