@@ -68,6 +68,9 @@ export default function NoteSheet({
     if (!focus) return;
     const mark = copy.current?.querySelector(`[data-start="${focus.entity.start}"]`);
     mark?.scrollIntoView({ block: "center", behavior: "smooth" });
+    // The other marks of the same kind are outlined too, so this one gets a thicker line for a while.
+    const line = (width: number) => ({ boxShadow: `0 0 0 ${width}px var(--deep)` });
+    mark?.animate([line(5), { ...line(5), offset: 0.7 }, line(2)], 1800);
   }, [focus]);
 
   // A new note is ready to be written.

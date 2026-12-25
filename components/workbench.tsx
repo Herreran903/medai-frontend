@@ -235,13 +235,17 @@ export default function Workbench() {
 
   const find = (entity: Entity) => setFocus((now) => ({ entity, turn: (now?.turn ?? 0) + 1 }));
 
-  /** Goes to the next place where that kind of reading was written. */
+  /**
+   * Goes to the place of the value on the monitor, which is the last one written, and then to the
+   * other places with that kind of reading.
+   */
   const pick = (type: string) => {
     const found = entities.filter((e) => e.type === type);
     if (!found.length) return;
-    const at =
-      focus?.entity.type === type ? found.findIndex((e) => e.start === focus.entity.start) : -1;
-    find(found[(at + 1) % found.length]);
+    const at = found.findIndex(
+      (e) => focus?.entity.type === type && e.start === focus.entity.start
+    );
+    find(at < 0 ? found.at(-1)! : found[(at + 1) % found.length]);
   };
 
   const ready = (view === "comparar" ? compared : [open]).filter((n) => n.entities?.length);

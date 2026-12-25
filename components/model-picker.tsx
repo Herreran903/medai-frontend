@@ -49,26 +49,26 @@ export default function ModelPicker({ model, onChange }: Props) {
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        <span className="font-[400] opacity-85 max-sm:hidden">Modelo</span>
+        <span className="font-[400] opacity-85 max-sm:hidden">Modelo:</span>
         {MODELS.find((m) => m.id === model)?.name}
         <Caret />
       </button>
       {open && (
-        <div className="bg-paper text-ink absolute top-full right-0 z-30 w-80 py-1.5 shadow-[0_6px_16px_rgba(0,0,0,.22)]">
+        <div className="bg-paper text-ink absolute top-full right-0 z-30 w-64 py-1.5 shadow-[0_6px_16px_rgba(0,0,0,.22)]">
           {MODELS.map((m) => (
             <button
               key={m.id}
               type="button"
               disabled={!isAvailable(m)}
+              title={m.about}
               aria-pressed={m.id === model}
               onClick={() => {
                 onChange(m.id);
                 setOpen(false);
               }}
-              className="enabled:hover:bg-side aria-pressed:bg-side block w-full px-5 py-2 text-left disabled:opacity-50"
+              className="enabled:hover:bg-side aria-pressed:bg-side block w-full px-5 py-2 text-left text-[16px] font-[540] disabled:opacity-50"
             >
-              <span className="block font-[560]">{m.name}</span>
-              <span className="text-soft block text-[14px] leading-snug">{m.about}</span>
+              {m.name}
             </button>
           ))}
           {missing.length > 0 && (
