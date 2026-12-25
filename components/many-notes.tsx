@@ -1,60 +1,22 @@
 "use client";
 
 import { Fragment } from "react";
-import { FilePlus2, X } from "lucide-react";
 import { GROUPS } from "@/lib/entities";
-import type { Entity } from "@/lib/types";
-import { Lungs } from "./logo";
+import type { Note } from "@/lib/types";
 import { Name } from "./value";
-
-export type Note = {
-  id: number;
-  name: string;
-  text: string;
-  episode: string;
-  date: string;
-  entities: Entity[] | null;
-  error?: string;
-};
 
 type Props = {
   notes: Note[];
-  onFiles: () => void;
-  onSamples: () => void;
-  onOpen: (note: Note) => void;
+  onOpen: (id: number) => void;
   onEdit: (id: number, change: Partial<Note>) => void;
   onRemove: (id: number) => void;
 };
 
 const field =
-  "min-w-0 border-b-[1.5px] border-rule bg-transparent text-ink outline-none focus:border-teal placeholder:text-soft";
+  "min-w-0 border-b-[1.5px] border-rule bg-transparent text-ink outline-none focus:border-ink placeholder:text-soft";
 
 /** The flow sheet of an intensive care unit: one column per note and one row per reading. */
-export default function ManyNotes({ notes, onFiles, onSamples, onOpen, onEdit, onRemove }: Props) {
-  if (!notes.length)
-    return (
-      <div className="flex min-h-0 flex-1">
-        <div className="bg-screen grid flex-1 place-content-center justify-items-center gap-6 px-6 py-16 text-center">
-          <Lungs className="size-24" />
-          <p className="text-[28px] font-[680] tracking-[-0.025em]">
-            Suelta aquí varias notas y compáralas
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <button type="button" onClick={onFiles} className="button button-main">
-              <FilePlus2 className="size-5" strokeWidth={2.2} /> Elegir archivos
-            </button>
-            <button
-              type="button"
-              onClick={onSamples}
-              className="button bg-[#bfd3df]! hover:bg-[#b1c8d6]!"
-            >
-              Usar tres ejemplos
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-
+export default function ManyNotes({ notes, onOpen, onEdit, onRemove }: Props) {
   const values = (note: Note, type: string) => [
     ...new Set(note.entities?.filter((e) => e.type === type).map((e) => e.code ?? e.text)),
   ];
@@ -68,9 +30,10 @@ export default function ManyNotes({ notes, onFiles, onSamples, onOpen, onEdit, o
               colSpan={2}
               className="border-rule bg-screen sticky top-0 left-0 z-20 border-b py-3 pr-4 pl-8 text-left max-sm:pl-5"
             >
-              <button type="button" onClick={onFiles} className="button button-main">
-                <FilePlus2 className="size-5" strokeWidth={2.2} /> Agregar
-              </button>
+              <span className="text-soft text-[14px] font-[560]">Dato</span>
+            </th>
+            <th className="border-rule bg-screen text-soft sticky top-0 z-10 border-b px-4 py-3 text-left text-[14px] font-[560] max-2xl:hidden">
+              Qué significa
             </th>
             {notes.map((note) => (
               <th
@@ -81,20 +44,22 @@ export default function ManyNotes({ notes, onFiles, onSamples, onOpen, onEdit, o
                 <span className="flex items-center justify-between gap-2">
                   <button
                     type="button"
-                    onClick={() => onOpen(note)}
+                    onClick={() => onOpen(note.id)}
                     title="Abrir esta nota"
-                    className="hover:text-teal max-w-60 truncate text-[19px] font-[680] tracking-[-0.02em] underline-offset-4 hover:underline"
+                    className="max-w-60 truncate text-[18px] font-[560] underline-offset-4 hover:underline"
                   >
                     {note.name}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => onRemove(note.id)}
-                    aria-label={`Quitar ${note.name}`}
-                    className="text-soft hover:bg-rule/60 rounded-md p-1"
-                  >
-                    <X className="size-4" />
-                  </button>
+                  {!note.sample && (
+                    <button
+                      type="button"
+                      onClick={() => onRemove(note.id)}
+                      aria-label={`Quitar ${note.name}`}
+                      className="text-soft hover:text-ink text-[14px] underline underline-offset-2"
+                    >
+                      Quitar
+                    </button>
+                  )}
                 </span>
                 <span className="mt-1.5 flex gap-3 text-[14px]">
                   <input
@@ -125,23 +90,30 @@ export default function ManyNotes({ notes, onFiles, onSamples, onOpen, onEdit, o
                     <th
                       scope="rowgroup"
                       rowSpan={group.items.length}
-                      className="sticky left-0 z-10 w-40 min-w-40 border-b-4 border-white bg-(--mark)/70 py-1.5 pr-3 pl-8 text-left align-top text-[15px] font-[660] text-(--deep) max-sm:static max-sm:w-28 max-sm:min-w-28 max-sm:px-3"
+                      className="sticky left-0 z-10 w-40 min-w-40 border-b-4 border-white bg-(--mark)/70 py-1.5 pr-3 pl-8 text-left align-top text-[15px] font-[660] text-(--deep) max-sm:static max-sm:w-3 max-sm:min-w-3 max-sm:p-0 max-sm:text-[0px]"
                     >
                       {group.title}
                     </th>
                   )}
                   <th
                     scope="row"
-                    title={item.about}
-                    className="border-line/70 bg-paper sticky left-40 z-10 w-40 min-w-40 border-b px-4 py-[.3vh] text-left text-[15px] font-[560] whitespace-nowrap max-sm:left-0"
+                    title={item.means}
+                    className="border-line/70 bg-paper sticky left-40 z-10 w-40 min-w-40 border-b px-4 py-[.3vh] text-left text-[15px] font-[560] whitespace-nowrap max-sm:left-0 max-sm:w-36 max-sm:min-w-36 max-sm:px-3"
                   >
-                    {item.type === "DX" ? "" : <Name>{item.name}</Name>}{" "}
+                    {item.type === "DX" ? (
+                      <span className="sm:hidden">{item.name}</span>
+                    ) : (
+                      <Name>{item.name}</Name>
+                    )}{" "}
                     {item.unit && (
                       <span className="text-soft text-[13px] font-normal">
                         <Name>{item.unit}</Name>
                       </span>
                     )}
                   </th>
+                  <td className="border-line/70 text-soft min-w-52 border-b px-4 py-[.3vh] text-[14px] whitespace-nowrap max-2xl:hidden">
+                    {item.short !== item.name && <Name>{item.short}</Name>}
+                  </td>
                   {notes.map((note) =>
                     note.error ? (
                       g === 0 &&

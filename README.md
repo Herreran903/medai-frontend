@@ -34,10 +34,13 @@ With one of them selected, the note is sent to that backend.
    libraries. CRF also needs the part of speech of each word, which `lib/models/grammar.ts` gets
    from the tagger of spaCy's `es_core_news_sm`.
 3. `lib/models/text.ts` turns the tags into entities with a position and a clean value.
-4. `components/monitor.tsx` draws them. The electrocardiogram and the breathing curve are schematic.
+4. There are three ways to see them. `components/monitor.tsx` is the bedside monitor, whose
+   electrocardiogram and breathing curve are schematic. `components/data-table.tsx` explains each
+   reading in plain words. `components/many-notes.tsx` puts several notes side by side.
 
-TXT and DOCX files are read in the browser too, and the Excel file is written there. PDF and old DOC
-files are not supported.
+A note can be written, pasted, dropped or uploaded, one or several at a time. TXT, DOCX, DOC and PDF
+files are read in the browser by the code in `lib/files`, and the Excel file is written there too. A
+PDF that is only a picture has no text to read.
 
 ## Exporting the models
 

@@ -3,17 +3,14 @@
 @theme inline {
   --font-sans: var(--font-archivo), system-ui, sans-serif;
   --color-wall: #ffffff;
-  --color-mist: #dfecea;
   --color-screen: #dbe8f0;
-  --color-bar: #0d5f60;
+  --color-side: #ece7e4;
+  --color-bar: #6f1d2b;
   --color-paper: #ffffff;
-  --color-ink: #16343a;
-  --color-soft: #46616c;
+  --color-ink: #241c1d;
+  --color-soft: #635759;
   --color-line: #d3dfe3;
   --color-rule: #bccfda;
-  --color-teal: #0b6b69;
-  --color-teal-deep: #084f4e;
-  --color-coral: #f08a7b;
 }
 
 /* One highlighter per group, used both in the note and in the values. */
@@ -58,104 +55,51 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-teal);
+  outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
-@utility button {
+/* A word on the top bar, as tall as the bar. */
+@utility bar-item {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 38px;
-  padding: 0 15px;
-  border-radius: 9px;
-  font-size: 15px;
-  font-weight: 600;
+  gap: 7px;
+  padding: 0 18px;
+  font-size: 16px;
+  font-weight: 460;
   white-space: nowrap;
-  color: var(--color-teal-deep);
-  background: var(--color-mist);
-  transition:
-    transform 0.1s,
-    background-color 0.15s;
   &:hover:not(:disabled) {
-    background: #d0e3df;
-  }
-  &:active:not(:disabled) {
-    transform: translateY(1.5px);
+    background-color: rgb(255 255 255 / 0.12);
   }
   &:disabled {
     opacity: 0.45;
   }
 }
 
-/* On the top bar. */
-@utility button-bar {
+@utility button {
+  height: 40px;
+  padding: 0 18px;
+  font-weight: 500;
   color: #fff;
-  background: rgb(255 255 255 / 0.14);
-  &:hover:not(:disabled) {
-    background: rgb(255 255 255 / 0.22);
-  }
-}
-
-@utility button-bar-main {
-  color: #073f40;
-  background: #a9e0d3;
-  &:hover:not(:disabled) {
-    background: #c0ebe0;
-  }
-}
-
-@utility button-main {
-  color: #fff;
-  background: var(--color-teal);
-  &:hover:not(:disabled) {
-    background: var(--color-teal-deep);
-  }
-}
-
-@utility tab-bar {
-  color: rgb(255 255 255 / 0.76);
-  &::after {
-    background: #a9e0d3;
-  }
-  &:hover,
-  &[aria-pressed="true"] {
-    color: #fff;
-  }
-}
-
-/* Names in a row, with a line under the one that is open. */
-@utility tab {
-  position: relative;
-  padding: 9px 0;
-  font-weight: 560;
-  white-space: nowrap;
-  color: var(--color-soft);
-  transition: color 0.15s;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 2px;
-    background: var(--color-teal);
-    transform: scaleX(0);
-    transition: transform 0.2s;
-  }
+  background: var(--color-bar);
   &:hover {
-    color: var(--color-ink);
+    background: var(--color-ink);
   }
-  &[aria-pressed="true"] {
-    color: var(--color-ink);
-    &::after {
-      transform: none;
-    }
+}
+
+@utility link {
+  height: 40px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  &:hover {
+    text-decoration-thickness: 2px;
   }
 }
 
 @utility thin-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #b9cccb transparent;
+  scrollbar-color: #b5b0ae transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

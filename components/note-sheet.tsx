@@ -5,6 +5,7 @@ import { entityInfo } from "@/lib/entities";
 import type { Entity } from "@/lib/types";
 
 type Props = {
+  id: number;
   text: string;
   entities: Entity[];
   /** Entity to bring into view, chosen from the values. */
@@ -12,6 +13,8 @@ type Props = {
   activeType: string | null;
   onActive: (type: string | null) => void;
   onChange: (text: string) => void;
+  onPaste: () => void;
+  onFiles: () => void;
 };
 
 /**
@@ -19,15 +22,19 @@ type Props = {
  * that carries the marks, so both share every line break.
  */
 export default function NoteSheet({
+  id,
   text,
   entities,
   focus,
   activeType,
   onActive,
   onChange,
+  onPaste,
+  onFiles,
 }: Props) {
   const page = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
   const [tag, setTag] = useState<{ x: number; y: number; type: string } | null>(null);
 
   const pieces = useMemo(() => {
@@ -43,7 +50,7 @@ export default function NoteSheet({
           data-type={entity.type}
           data-start={entity.start}
           data-group={info?.group}
-          className={`rounded-[4px] bg-(--mark) [box-decoration-break:clone] text-transparent ring-(--mark) transition-shadow duration-150 ${
+          className={`rounded-[2px] bg-(--mark) [box-decoration-break:clone] text-transparent ring-(--mark) transition-shadow duration-150 ${
             activeType === entity.type ? "shadow-[0_0_0_2px_var(--deep)]" : "ring-2"
           }`}
         >
@@ -62,6 +69,11 @@ export default function NoteSheet({
     const mark = copy.current?.querySelector(`[data-start="${focus.entity.start}"]`);
     mark?.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [focus]);
+
+  // A new note is ready to be written.
+  useEffect(() => {
+    if (!field.current?.value) field.current?.focus();
+  }, [id]);
 
   const point = (event: React.PointerEvent) => {
     const mark = document
@@ -82,7 +94,7 @@ export default function NoteSheet({
   return (
     <div
       ref={page}
-      className="thin-scroll relative min-h-0 flex-1 overflow-y-auto text-[17px] leading-[30px] max-sm:min-h-72"
+      className={`thin-scroll relative min-h-0 flex-1 overflow-y-auto text-[17px] leading-[30px] ${text ? "max-sm:min-h-72" : "max-lg:min-h-[240px]"}`}
       onPointerMove={point}
       onPointerLeave={() => {
         setTag(null);
@@ -94,21 +106,37 @@ export default function NoteSheet({
           {pieces}
         </div>
         <textarea
+          ref={field}
           value={text}
           onChange={(e) => onChange(e.target.value)}
           spellCheck={false}
           aria-label="Nota clínica"
-          placeholder="Escribe o pega aquí la nota clínica"
+          placeholder="Escribe aquí la nota clínica"
           className={`${shared} placeholder:text-soft h-full resize-none overflow-hidden bg-transparent outline-none`}
         />
       </div>
+      {!text && (
+        <div className="absolute inset-x-8 top-18 text-[16px] leading-snug max-sm:inset-x-5">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button type="button" onClick={onPaste} className="button">
+              Pegar lo copiado
+            </button>
+            <button type="button" onClick={onFiles} className="link">
+              Subir archivos
+            </button>
+          </div>
+          <p className="text-soft mt-4 max-w-[34ch]">
+            Pueden ser Word, PDF o TXT, varios a la vez. También sirve arrastrarlos hasta aquí.
+          </p>
+        </div>
+      )}
       {tag && info && (
         <span
           data-group={info.group}
-          className="pointer-events-none absolute z-10 -translate-y-full rounded-md bg-(--deep) px-2 py-0.5 text-[13px] leading-snug whitespace-nowrap text-white"
+          className="pointer-events-none absolute z-10 -translate-y-full bg-(--deep) px-2 py-0.5 text-[13px] leading-snug whitespace-nowrap text-white"
           style={{ left: Math.max(tag.x, 8), top: tag.y - 5 }}
         >
-          {info.about}
+          {info.full}
         </span>
       )}
     </div>

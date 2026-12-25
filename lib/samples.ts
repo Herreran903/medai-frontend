@@ -1,7 +1,7 @@
 /** Invented notes, written the way ICU notes usually are. None of them comes from a real patient. */
 export const SAMPLES = [
   {
-    name: "Neumonía",
+    name: "Caso de neumonía",
     text: `Paciente masculino de 65 años en unidad de cuidado intensivo, consciente y orientado, con insuficiencia respiratoria hipoxémica secundaria a neumonía adquirida en la comunidad.
 
 En ventilación mecánica modo AC/VC con FiO2 60%, PEEP 8 cmH2O, FR 14 rpm, VT 420 mL y relación I:E 1:2. Peso 74 kg.
@@ -13,7 +13,7 @@ Gases arteriales PH 7.36 PaCO2 44 HCO3 24 BE -1 PaO2 76 PAFI 126. Se mantiene en
 Dx: neumonía adquirida en la comunidad, insuficiencia respiratoria aguda hipoxémica.`,
   },
   {
-    name: "Edema",
+    name: "Caso de edema pulmonar",
     text: `Paciente femenina de 70 años, peso 62 kg, con falla cardiaca congestiva y deterioro respiratorio en las últimas 24 horas.
 
 Ventilación en modo PSV con FiO2 40%, PEEP 5 cmH2O, FR 18 rpm, VT 390 mL y relación I:E 1:3.
@@ -25,7 +25,7 @@ Gases arteriales PH 7.41 PaCO2 39 HCO3 25 BE 1 PaO2 92 PAFI 230. Paciente en dec
 Dx: edema agudo de pulmón, falla cardiaca descompensada.`,
   },
   {
-    name: "SDRA",
+    name: "Caso de SDRA",
     text: `Paciente masculino de 48 años, peso 84 kg, día 3 de ventilación mecánica invasiva por SDRA severo, bajo sedación y relajación.
 
 Modo AC/VC con FiO2 90%, PEEP 14 cmH2O, FR 28 rpm, VT 380 mL y relación I:E 1:1.

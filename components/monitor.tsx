@@ -5,7 +5,7 @@ import { airAt, pulseAt, readVitals } from "@/lib/breath";
 import { createLungs, type LungScene } from "@/lib/lungs/scene";
 import { drawTrace } from "@/lib/trace";
 import type { Entity } from "@/lib/types";
-import { Lungs } from "./logo";
+import { Mark } from "./logo";
 import Value, { type ValueProps } from "./value";
 
 type Props = { entities: Entity[] } & Pick<ValueProps, "activeType" | "onActive" | "onPick">;
@@ -86,8 +86,8 @@ export default function Monitor({ entities, ...events }: Props) {
     };
   }, []);
 
-  const value = (type: string, size: ValueProps["size"]) => (
-    <Value key={type} type={type} size={size} entities={entities} {...events} />
+  const value = (type: string, size: ValueProps["size"], plain = false) => (
+    <Value key={type} type={type} size={size} plain={plain} entities={entities} {...events} />
   );
   const readings = (leads: string[], rest: string[]) => (
     <div className="self-center">
@@ -103,16 +103,16 @@ export default function Monitor({ entities, ...events }: Props) {
     ).values(),
   ];
   const row =
-    "grid min-h-0 gap-x-8 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] border-t border-rule px-8 max-sm:px-5 max-lg:py-4";
+    "grid min-h-0 gap-x-8 lg:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)] min-[1700px]:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] border-t border-rule px-8 max-sm:px-5 max-lg:py-4";
 
   return (
     <section
       aria-label="Datos encontrados en la nota"
       className="thin-scroll bg-screen flex min-h-0 flex-1 flex-col overflow-y-auto"
     >
-      <div className="grid shrink-0 items-start gap-x-8 gap-y-2 px-8 py-[1.8vh] max-sm:px-5 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
-        <div data-group="paciente" className="flex gap-x-5 [&>*]:shrink-0 [&>:last-child]:shrink">
-          {["EDAD", "PESO", "TALLA", "POSTURA"].map((t) => value(t, "small"))}
+      <div className="grid shrink-0 items-start gap-x-8 gap-y-2 px-8 py-[1.8vh] max-sm:px-5 min-[1700px]:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div data-group="paciente" className="flex flex-wrap gap-x-4 gap-y-1 min-[1700px]:gap-x-5">
+          {["EDAD", "PESO", "TALLA", "POSTURA"].map((t) => value(t, "small", true))}
         </div>
         <div
           data-group="diagnostico"
@@ -120,24 +120,34 @@ export default function Monitor({ entities, ...events }: Props) {
           onPointerLeave={() => events.onActive(null)}
           onClick={() => events.onPick("DX")}
         >
-          <b className="block text-[14px] leading-snug font-[620] text-(--deep)">Diagnóstico</b>
+          <b
+            className={`block text-[14px] leading-snug font-[620] ${diagnoses.length ? "text-(--deep)" : "text-soft opacity-60"}`}
+          >
+            Diagnóstico
+          </b>
           <p className="line-clamp-2 text-[17px] leading-snug font-[560] first-letter:uppercase [@media(min-height:800px)]:line-clamp-3">
             {diagnoses.length ? diagnoses.join(", ") : <span className="text-[#9db4c0]">––</span>}
           </p>
         </div>
       </div>
 
-      <div data-group="signos" className={`${row} lg:flex-[1.15]`}>
+      <div
+        data-group="signos"
+        className={`${row} lg:flex-[1.55] [@media(min-height:880px)]:lg:flex-[1.15]`}
+      >
         <div className="relative max-lg:h-24">
           <canvas ref={pulse} className="absolute inset-0 size-full" aria-hidden />
         </div>
         {readings(["FC", "SAO2"], ["PA", "PAM", "TEMP", "GLICEMIA"])}
       </div>
 
-      <div data-group="gases" className={`${row} lg:flex-[1.9]`}>
+      <div
+        data-group="gases"
+        className={`${row} lg:flex-[1.75] [@media(min-height:880px)]:lg:flex-[1.9]`}
+      >
         <div className="relative min-h-0 max-lg:h-80">
           {flat ? (
-            <Lungs className="mx-auto h-full p-6" />
+            <Mark className="mx-auto h-full p-6" />
           ) : (
             <canvas
               ref={lungs}
@@ -154,7 +164,10 @@ export default function Monitor({ entities, ...events }: Props) {
         {readings(["PH", "PAO2"], ["PACO2", "HCO3", "BE", "PAFI"])}
       </div>
 
-      <div data-group="ventilador" className={`${row} lg:flex-[1.15]`}>
+      <div
+        data-group="ventilador"
+        className={`${row} lg:flex-[1.55] [@media(min-height:880px)]:lg:flex-[1.15]`}
+      >
         <div className="relative max-lg:h-24">
           <canvas ref={air} className="absolute inset-0 size-full" aria-hidden />
         </div>

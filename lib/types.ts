@@ -8,6 +8,19 @@ export type Entity = {
   end: number;
 };
 
+/** A note in the list, written by the person or brought from a file. */
+export type Note = {
+  id: number;
+  name: string;
+  text: string;
+  episode: string;
+  date: string;
+  sample: boolean;
+  /** Null until the model has read it. */
+  entities: Entity[] | null;
+  error?: string;
+};
+
 /** Answer of the MedAI backend, used only when NEXT_PUBLIC_MODELS_URL is set. */
 export type ExtractAck = {
   id: string;

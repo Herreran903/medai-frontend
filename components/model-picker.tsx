@@ -1,8 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown } from "lucide-react";
 import { MODELS, isAvailable, type ModelId } from "@/lib/models";
+
+export function Caret({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 10 6" width="10" className={className} fill="currentColor" aria-hidden>
+      <path d="M0 0h10L5 6z" />
+    </svg>
+  );
+}
 
 export default function ModelPicker({
   model,
@@ -29,19 +36,19 @@ export default function ModelPicker({
   const missing = MODELS.some((m) => !isAvailable(m));
 
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className="relative flex">
       <button
         type="button"
-        className="button button-bar"
+        className="bar-item"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        <span className="font-[500] opacity-75 max-sm:hidden">Modelo</span>
+        <span className="max-sm:hidden">Modelo</span>
         {MODELS.find((m) => m.id === model)?.name}
-        <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} />
+        <Caret className="ml-0.5" />
       </button>
       {open && (
-        <div className="bg-paper text-ink absolute top-full right-0 z-30 mt-1.5 w-80 rounded-xl p-1.5 shadow-[0_18px_50px_-12px_rgba(22,52,58,.35)]">
+        <div className="bg-paper text-ink absolute top-full right-0 z-30 w-80 py-1.5 shadow-[0_6px_16px_rgba(0,0,0,.22)]">
           {MODELS.map((m) => (
             <button
               key={m.id}
@@ -52,20 +59,17 @@ export default function ModelPicker({
                 onChange(m.id);
                 setOpen(false);
               }}
-              className="enabled:hover:bg-mist flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left disabled:opacity-50"
+              className="enabled:hover:bg-side aria-pressed:bg-side block w-full px-5 py-2 text-left disabled:opacity-50"
             >
-              <span className="flex-1">
-                <span className="block font-[620]">{m.name}</span>
-                <span className="text-soft block text-[14px] leading-snug">{m.about}</span>
-              </span>
-              {m.id === model && <Check className="text-teal size-5" />}
+              <span className="block font-[560]">{m.name}</span>
+              <span className="text-soft block text-[14px] leading-snug">{m.about}</span>
             </button>
           ))}
           {missing && (
-            <p className="text-soft px-3 pt-1.5 pb-2 text-[14px] leading-snug">
+            <p className="text-soft px-5 pt-1.5 pb-2 text-[14px] leading-snug">
               Los modelos en gris necesitan un servidor propio. Puedes correrlos con el{" "}
               <a
-                className="text-teal font-[550] underline"
+                className="text-ink underline"
                 href="https://github.com/Herreran903/medai-frontend#modelos"
               >
                 código del proyecto

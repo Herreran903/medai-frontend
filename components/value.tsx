@@ -20,6 +20,8 @@ export type ValueProps = {
   type: string;
   entities: Entity[];
   size: "lead" | "small";
+  /** Hides the meaning when the name already says it. */
+  plain?: boolean;
   activeType: string | null;
   onActive: (type: string | null) => void;
   /** Shows the next place where this value was written. */
@@ -32,7 +34,15 @@ const SIZES = {
 };
 
 /** One reading of the monitor. The unit goes with the name, as in a bedside monitor. */
-export default function Value({ type, entities, size, activeType, onActive, onPick }: ValueProps) {
+export default function Value({
+  type,
+  entities,
+  size,
+  plain,
+  activeType,
+  onActive,
+  onPick,
+}: ValueProps) {
   const info = entityInfo(type)!;
   const found = entities.filter((e) => e.type === type);
   const last = found.at(-1);
@@ -41,7 +51,7 @@ export default function Value({ type, entities, size, activeType, onActive, onPi
     <button
       type="button"
       disabled={!last}
-      title={info.about}
+      title={info.means}
       onPointerEnter={() => last && onActive(type)}
       onPointerLeave={() => onActive(null)}
       onFocus={() => last && onActive(type)}
@@ -56,10 +66,15 @@ export default function Value({ type, entities, size, activeType, onActive, onPi
         {last && info.unit && <Name>{info.unit}</Name>}
       </span>
       <span
-        className={`inline-block max-w-full truncate rounded-[3px] font-[620] transition-[background-color,box-shadow] duration-150 first-letter:uppercase ${SIZES[size]} ${(value?.length ?? 0) > 8 ? "text-[20px]!" : ""} ${last ? "text-(--deep)" : "text-[#9db4c0]"} ${activeType === type ? "bg-(--mark) shadow-[0_0_0_4px_var(--mark)]" : ""}`}
+        className={`block w-fit max-w-full truncate rounded-[2px] font-[620] transition-[background-color,box-shadow] duration-150 first-letter:uppercase ${SIZES[size]} ${(value?.length ?? 0) > 8 ? "text-[20px]!" : ""} ${last ? "text-(--deep)" : "text-[#9db4c0]"} ${activeType === type ? "bg-(--mark) shadow-[0_0_0_4px_var(--mark)]" : ""}`}
       >
         {value ?? "––"}
       </span>
+      {!plain && (
+        <span className="text-soft mt-[.25vh] block text-[13px] leading-[1.15]">
+          <Name>{info.short}</Name>
+        </span>
+      )}
     </button>
   );
 }

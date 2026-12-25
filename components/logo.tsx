@@ -1,32 +1,26 @@
-/** The two lungs and the airway. Same drawing as app/icon.svg. */
-export function Lungs({ className, light }: { className?: string; light?: boolean }) {
-  const lobe =
-    "M27 24.5C27 15 19.5 12.5 14.5 20 7.5 30.5 3.5 43 4.2 53.5 4.5 59 9.5 60.5 13.5 57.5 17 54.8 21 53 24.5 52.2 26.200 51.8 27 50.5 27 48.8Z";
+const LUNG =
+  "M29 24.5C29 16 22.5 11.5 16 15.5 7.5 21 3 35 3 48 3 56 9 60.5 15.5 57.6L25 53.4C27.6 52.2 29 50 29 47ZM28.3 5a3.7 3.7 0 0 1 7.4 0v8.3a3.7 3.7 0 0 1-7.4 0z";
+const LINES =
+  "M35.29 21.5C36.63 15.01 42.32 12 48 15.5C50.26 16.96 52.23 19.02 53.91 21.5ZM35 25L55.96 25C57.2 27.45 58.22 30.15 59 33L35 33ZM35 36.5L59.84 36.5C60.38 39.12 60.73 41.81 60.89 44.5L35 44.5ZM61 48C61 56 55 60.5 48.5 57.6L39 53.4C36.7 52.34 35.34 50.49 35.05 48Z";
+
+/** A lung, and another one made of the lines of a note. Same drawing as app/icon.svg. */
+export function Mark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <path className={light ? "fill-[#d9f1ec]" : "fill-teal"} d={lobe} />
-      <path
-        className={light ? "fill-[#d9f1ec]" : "fill-teal"}
-        d={lobe}
-        transform="matrix(-1 0 0 1 64 0)"
-      />
-      <path
-        className="stroke-coral"
-        fill="none"
-        strokeWidth="5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M32 5V24M32 24C32 30 26 31.5 19.5 36M32 24C32 30 38 31.5 44.5 36"
-      />
+    <svg viewBox="2 0 60 62" className={className} fill="currentColor" aria-hidden>
+      <path d={LUNG} />
+      <path d={LINES} />
     </svg>
   );
 }
 
+const NAME =
+  "M15.6 87.5V12.5H3.6V0H37.8L64.1 68.5L90.7 0H125.3V12.5H113.2V87.5H125.3V100H87.6V87.5H99.6V12.5L65.1 101H62.1L28 12.5V87.5H39V100H3.6V87.5ZM207.8 68.7H149.2Q150.5 78.3 156.9 84.3Q163.2 90.2 173 90.2Q187.3 90.2 195.7 78.7L207.8 84Q201.9 93.2 192.5 97.6Q183 102 172.8 102Q156.8 102 145.5 92.1Q134.1 82.1 134.1 65.2Q134.1 49.2 145.2 38.8Q156.2 28.5 170.5 28.5Q184.5 28.5 195.9 38.6Q207.3 48.7 207.8 68.7ZM193.7 58.7Q192.2 51.4 186.1 45.5Q179.9 39.5 170.9 39.5Q162.7 39.5 156.9 44.9Q151 50.3 149.7 58.7ZM304.9 87.9V100H278.7V89.8Q268.5 101.2 253.8 101.2Q240.3 101.2 230 91.9Q219.7 82.6 219.7 65.5Q219.7 48.3 230.3 38.4Q240.8 28.5 254.1 28.5Q268.2 28.5 278.7 39.7V12.1H265.3V0H292.4V87.9ZM234.3 65.1Q234.3 76.6 240.8 82.8Q247.3 89 256.4 89Q265.1 89 271.9 82.5Q278.7 76 278.7 64.5Q278.7 52.9 271.8 47Q264.8 41.1 256.2 41.1Q246.9 41.1 240.6 48.1Q234.3 55 234.3 65.1ZM375 64.8H339L331.3 87.5H343.5V100H304.1V87.5H316.2L343.5 11.3H331.3V0H382.5V11.3H370L398 87.5H409.2V100H370V87.5H382.5ZM371.2 53.1 357.9 11.3H356.6L342.8 53.1ZM423.5 87.5V12.5H412.7V0H449.5V12.5H438.6V87.5H449.5V100H412.7V87.5Z";
+
+/** The name is a drawing, so it looks the same on every computer. */
 export default function Logo() {
   return (
-    <span className="flex items-center gap-2.5">
-      <Lungs className="size-9" light />
-      <span className="text-[26px] leading-none font-[720] tracking-[-0.035em]">MedAI</span>
-    </span>
+    <svg viewBox="0 -7 454 109" role="img" aria-label="MedAI" className="h-[24px]">
+      <path fill="currentColor" d={NAME} />
+    </svg>
   );
 }
