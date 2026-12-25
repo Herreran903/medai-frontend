@@ -30,13 +30,18 @@ export default function ModelPicker({
 
   return (
     <div ref={box} className="relative">
-      <button type="button" className="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button
+        type="button"
+        className="button button-bar"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
         <span className="font-[500] opacity-75 max-sm:hidden">Modelo</span>
         {MODELS.find((m) => m.id === model)?.name}
         <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="bg-paper absolute top-full right-0 z-30 mt-1.5 w-80 rounded-xl p-1.5 shadow-[0_18px_50px_-12px_rgba(22,52,58,.35)]">
+        <div className="bg-paper text-ink absolute top-full right-0 z-30 mt-1.5 w-80 rounded-xl p-1.5 shadow-[0_18px_50px_-12px_rgba(22,52,58,.35)]">
           {MODELS.map((m) => (
             <button
               key={m.id}
@@ -47,7 +52,7 @@ export default function ModelPicker({
                 onChange(m.id);
                 setOpen(false);
               }}
-              className="enabled:hover:bg-wall flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left disabled:opacity-50"
+              className="enabled:hover:bg-mist flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left disabled:opacity-50"
             >
               <span className="flex-1">
                 <span className="block font-[620]">{m.name}</span>

@@ -27,14 +27,14 @@ type Props = {
 };
 
 const field =
-  "min-w-0 border-b-[1.5px] border-line bg-transparent text-ink outline-none focus:border-teal placeholder:text-soft";
+  "min-w-0 border-b-[1.5px] border-rule bg-transparent text-ink outline-none focus:border-teal placeholder:text-soft";
 
 /** The flow sheet of an intensive care unit: one column per note and one row per reading. */
 export default function ManyNotes({ notes, onFiles, onSamples, onOpen, onEdit, onRemove }: Props) {
   if (!notes.length)
     return (
-      <div className="flex min-h-0 flex-1 px-8 pb-8 max-sm:px-5">
-        <div className="bg-screen grid flex-1 place-content-center justify-items-center gap-6 rounded-[22px] px-6 py-16 text-center">
+      <div className="flex min-h-0 flex-1">
+        <div className="bg-screen grid flex-1 place-content-center justify-items-center gap-6 px-6 py-16 text-center">
           <Lungs className="size-24" />
           <p className="text-[28px] font-[680] tracking-[-0.025em]">
             Suelta aquí varias notas y compáralas
@@ -43,7 +43,11 @@ export default function ManyNotes({ notes, onFiles, onSamples, onOpen, onEdit, o
             <button type="button" onClick={onFiles} className="button button-main">
               <FilePlus2 className="size-5" strokeWidth={2.2} /> Elegir archivos
             </button>
-            <button type="button" onClick={onSamples} className="button">
+            <button
+              type="button"
+              onClick={onSamples}
+              className="button bg-[#bfd3df]! hover:bg-[#b1c8d6]!"
+            >
               Usar tres ejemplos
             </button>
           </div>
@@ -56,15 +60,15 @@ export default function ManyNotes({ notes, onFiles, onSamples, onOpen, onEdit, o
   ];
 
   return (
-    <div className="thin-scroll min-h-0 flex-1 overflow-auto px-8 pb-4 max-sm:px-5">
+    <div className="thin-scroll min-h-0 flex-1 overflow-auto">
       <table className="w-full border-separate border-spacing-0 tabular-nums">
         <thead>
           <tr className="align-bottom">
             <th
               colSpan={2}
-              className="border-line bg-paper sticky top-0 left-0 z-20 border-b py-3 pr-4 text-left"
+              className="border-rule bg-screen sticky top-0 left-0 z-20 border-b py-3 pr-4 pl-8 text-left max-sm:pl-5"
             >
-              <button type="button" onClick={onFiles} className="button">
+              <button type="button" onClick={onFiles} className="button button-main">
                 <FilePlus2 className="size-5" strokeWidth={2.2} /> Agregar
               </button>
             </th>
@@ -72,7 +76,7 @@ export default function ManyNotes({ notes, onFiles, onSamples, onOpen, onEdit, o
               <th
                 key={note.id}
                 style={{ width: `${100 / notes.length}%` }}
-                className="border-line bg-paper sticky top-0 z-10 min-w-56 border-b px-4 pt-1 pb-3 text-left font-normal"
+                className="border-rule bg-screen sticky top-0 z-10 min-w-56 border-b px-4 pt-3 pb-3 text-left font-normal"
               >
                 <span className="flex items-center justify-between gap-2">
                   <button
@@ -87,7 +91,7 @@ export default function ManyNotes({ notes, onFiles, onSamples, onOpen, onEdit, o
                     type="button"
                     onClick={() => onRemove(note.id)}
                     aria-label={`Quitar ${note.name}`}
-                    className="text-soft hover:bg-wall rounded-md p-1"
+                    className="text-soft hover:bg-rule/60 rounded-md p-1"
                   >
                     <X className="size-4" />
                   </button>
@@ -121,7 +125,7 @@ export default function ManyNotes({ notes, onFiles, onSamples, onOpen, onEdit, o
                     <th
                       scope="rowgroup"
                       rowSpan={group.items.length}
-                      className="sticky left-0 z-10 w-36 min-w-36 border-b-4 border-white bg-(--mark)/70 px-4 py-1.5 text-left align-top text-[15px] font-[660] text-(--deep) max-sm:static max-sm:w-28 max-sm:min-w-28 max-sm:px-3"
+                      className="sticky left-0 z-10 w-40 min-w-40 border-b-4 border-white bg-(--mark)/70 py-1.5 pr-3 pl-8 text-left align-top text-[15px] font-[660] text-(--deep) max-sm:static max-sm:w-28 max-sm:min-w-28 max-sm:px-3"
                     >
                       {group.title}
                     </th>
@@ -129,7 +133,7 @@ export default function ManyNotes({ notes, onFiles, onSamples, onOpen, onEdit, o
                   <th
                     scope="row"
                     title={item.about}
-                    className="border-line/70 bg-paper sticky left-36 z-10 w-40 min-w-40 border-b px-4 py-[.3vh] text-left text-[15px] font-[560] whitespace-nowrap max-sm:left-0"
+                    className="border-line/70 bg-paper sticky left-40 z-10 w-40 min-w-40 border-b px-4 py-[.3vh] text-left text-[15px] font-[560] whitespace-nowrap max-sm:left-0"
                   >
                     {item.type === "DX" ? "" : <Name>{item.name}</Name>}{" "}
                     {item.unit && (

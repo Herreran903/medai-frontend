@@ -56,7 +56,7 @@ export default function Value({ type, entities, size, activeType, onActive, onPi
         {last && info.unit && <Name>{info.unit}</Name>}
       </span>
       <span
-        className={`inline-block max-w-full truncate rounded-[3px] font-[620] transition-[background-color,box-shadow] duration-150 first-letter:uppercase ${SIZES[size]} ${(value?.length ?? 0) > 8 ? "text-[20px]!" : ""} ${last ? "text-(--deep)" : "text-line"} ${activeType === type ? "bg-(--mark) shadow-[0_0_0_4px_var(--mark)]" : ""}`}
+        className={`inline-block max-w-full truncate rounded-[3px] font-[620] transition-[background-color,box-shadow] duration-150 first-letter:uppercase ${SIZES[size]} ${(value?.length ?? 0) > 8 ? "text-[20px]!" : ""} ${last ? "text-(--deep)" : "text-[#9db4c0]"} ${activeType === type ? "bg-(--mark) shadow-[0_0_0_4px_var(--mark)]" : ""}`}
       >
         {value ?? "––"}
       </span>

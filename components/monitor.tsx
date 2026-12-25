@@ -92,7 +92,7 @@ export default function Monitor({ entities, ...events }: Props) {
   const readings = (leads: string[], rest: string[]) => (
     <div className="self-center">
       <div className="grid grid-cols-2 gap-x-3">{leads.map((t) => value(t, "lead"))}</div>
-      <div className="mt-[1vh] grid grid-cols-[1.2fr_1fr_1fr_1.1fr] gap-x-2">
+      <div className="mt-[1vh] grid grid-cols-[1.2fr_1fr_1fr_1.1fr] gap-x-2 max-sm:grid-cols-[repeat(4,auto)] max-sm:justify-between">
         {rest.map((t) => value(t, "small"))}
       </div>
     </div>
@@ -103,12 +103,12 @@ export default function Monitor({ entities, ...events }: Props) {
     ).values(),
   ];
   const row =
-    "grid min-h-0 gap-x-8 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] border-t border-line px-8 max-sm:px-5 max-lg:py-4";
+    "grid min-h-0 gap-x-8 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] border-t border-rule px-8 max-sm:px-5 max-lg:py-4";
 
   return (
     <section
       aria-label="Datos encontrados en la nota"
-      className="thin-scroll bg-screen flex min-h-0 flex-1 flex-col overflow-y-auto lg:rounded-tl-[22px]"
+      className="thin-scroll bg-screen flex min-h-0 flex-1 flex-col overflow-y-auto"
     >
       <div className="grid shrink-0 items-start gap-x-8 gap-y-2 px-8 py-[1.8vh] max-sm:px-5 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)]">
         <div data-group="paciente" className="flex gap-x-5 [&>*]:shrink-0 [&>:last-child]:shrink">
@@ -122,7 +122,7 @@ export default function Monitor({ entities, ...events }: Props) {
         >
           <b className="block text-[14px] leading-snug font-[620] text-(--deep)">Diagnóstico</b>
           <p className="line-clamp-2 text-[17px] leading-snug font-[560] first-letter:uppercase [@media(min-height:800px)]:line-clamp-3">
-            {diagnoses.length ? diagnoses.join(", ") : <span className="text-line">––</span>}
+            {diagnoses.length ? diagnoses.join(", ") : <span className="text-[#9db4c0]">––</span>}
           </p>
         </div>
       </div>

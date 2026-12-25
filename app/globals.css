@@ -4,11 +4,13 @@
   --font-sans: var(--font-archivo), system-ui, sans-serif;
   --color-wall: #ffffff;
   --color-mist: #dfecea;
-  --color-screen: #f1f7f6;
+  --color-screen: #dbe8f0;
+  --color-bar: #0d5f60;
   --color-paper: #ffffff;
   --color-ink: #16343a;
-  --color-soft: #54707a;
-  --color-line: #d5e2e0;
+  --color-soft: #46616c;
+  --color-line: #d3dfe3;
+  --color-rule: #bccfda;
   --color-teal: #0b6b69;
   --color-teal-deep: #084f4e;
   --color-coral: #f08a7b;
@@ -87,11 +89,39 @@ button:disabled {
   }
 }
 
+/* On the top bar. */
+@utility button-bar {
+  color: #fff;
+  background: rgb(255 255 255 / 0.14);
+  &:hover:not(:disabled) {
+    background: rgb(255 255 255 / 0.22);
+  }
+}
+
+@utility button-bar-main {
+  color: #073f40;
+  background: #a9e0d3;
+  &:hover:not(:disabled) {
+    background: #c0ebe0;
+  }
+}
+
 @utility button-main {
   color: #fff;
   background: var(--color-teal);
   &:hover:not(:disabled) {
     background: var(--color-teal-deep);
+  }
+}
+
+@utility tab-bar {
+  color: rgb(255 255 255 / 0.76);
+  &::after {
+    background: #a9e0d3;
+  }
+  &:hover,
+  &[aria-pressed="true"] {
+    color: #fff;
   }
 }
 

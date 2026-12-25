@@ -172,7 +172,7 @@ export default function Workbench() {
         void take(e.dataTransfer.files);
       }}
     >
-      <header className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-x-3 px-8 py-3 max-md:grid-cols-[1fr_auto] max-sm:px-5">
+      <header className="bg-bar grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-x-3 px-8 py-3 text-white max-md:grid-cols-[1fr_auto] max-sm:px-5">
         <h1>
           <Logo />
         </h1>
@@ -188,7 +188,7 @@ export default function Workbench() {
               type="button"
               aria-pressed={view === id}
               onClick={() => setView(id)}
-              className="tab"
+              className="tab tab-bar"
             >
               {name}
             </button>
@@ -200,7 +200,7 @@ export default function Workbench() {
             type="button"
             disabled={!canDownload}
             onClick={download}
-            className="button button-main"
+            className="button button-bar-main"
             title="Descargar los datos en Excel"
           >
             <Download className="size-5" strokeWidth={2.4} />
@@ -240,7 +240,7 @@ export default function Workbench() {
       ) : (
         <main className="grid min-h-0 flex-1 max-lg:grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(360px,.5fr)_minmax(0,1fr)]">
           <section className="flex min-h-0 flex-col">
-            <div className="border-line mx-8 flex shrink-0 gap-6 border-b text-[15px] max-sm:mx-5">
+            <div className="border-line mx-8 mt-2 flex shrink-0 gap-6 border-b text-[15px] max-sm:mx-5">
               {sheets.map((s, i) => (
                 <button
                   key={s.name}
