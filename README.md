@@ -38,6 +38,10 @@ With one of them selected, the note is sent to that backend.
    electrocardiogram and breathing curve are schematic. `components/data-table.tsx` explains each
    reading in plain words. `components/many-notes.tsx` puts several notes side by side.
 
+Each note has an episode number and a date with its time. The notes are kept in the `localStorage` of
+the browser, grouped by episode, until they are removed from the list. `lib/notes.ts` does that. On a
+shared computer, anyone who opens the page in the same browser can see them.
+
 A note can be written, pasted, dropped or uploaded, one or several at a time. TXT, DOCX, DOC and PDF
 files are read in the browser by the code in `lib/files`, and the Excel file is written there too. A
 PDF that is only a picture has no text to read.

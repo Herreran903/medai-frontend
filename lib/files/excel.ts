@@ -48,7 +48,12 @@ export function buildExcel(notes: NoteResult[]): Uint8Array<ArrayBuffer> {
   };
   const summary: Cell[][] = [
     ["Nota", "Episodio", "Fecha", ...ENTITIES.map((e) => e.name)],
-    ...notes.map((n) => [n.name, n.episode, n.date, ...ENTITIES.map((e) => values(n, e.type))]),
+    ...notes.map((n) => [
+      n.name,
+      n.episode,
+      n.date.replace("T", " "),
+      ...ENTITIES.map((e) => values(n, e.type)),
+    ]),
   ];
   const detail: Cell[][] = [
     ["Nota", "Tipo", "Texto", "Valor", "Inicio", "Fin"],

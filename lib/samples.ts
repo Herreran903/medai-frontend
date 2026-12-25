@@ -2,6 +2,8 @@
 export const SAMPLES = [
   {
     name: "Caso de neumonía",
+    episode: "1001",
+    date: "2026-03-02T08:00",
     text: `Paciente masculino de 65 años en unidad de cuidado intensivo, consciente y orientado, con insuficiencia respiratoria hipoxémica secundaria a neumonía adquirida en la comunidad.
 
 En ventilación mecánica modo AC/VC con FiO2 60%, PEEP 8 cmH2O, FR 14 rpm, VT 420 mL y relación I:E 1:2. Peso 74 kg.
@@ -14,6 +16,8 @@ Dx: neumonía adquirida en la comunidad, insuficiencia respiratoria aguda hipox�
   },
   {
     name: "Caso de edema pulmonar",
+    episode: "1002",
+    date: "2026-03-02T14:30",
     text: `Paciente femenina de 70 años, peso 62 kg, con falla cardiaca congestiva y deterioro respiratorio en las últimas 24 horas.
 
 Ventilación en modo PSV con FiO2 40%, PEEP 5 cmH2O, FR 18 rpm, VT 390 mL y relación I:E 1:3.
@@ -26,6 +30,8 @@ Dx: edema agudo de pulmón, falla cardiaca descompensada.`,
   },
   {
     name: "Caso de SDRA",
+    episode: "1003",
+    date: "2026-03-03T06:00",
     text: `Paciente masculino de 48 años, peso 84 kg, día 3 de ventilación mecánica invasiva por SDRA severo, bajo sedación y relajación.
 
 Modo AC/VC con FiO2 90%, PEEP 14 cmH2O, FR 28 rpm, VT 380 mL y relación I:E 1:1.

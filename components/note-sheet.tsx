@@ -125,7 +125,8 @@ export default function NoteSheet({
             <button type="button" onClick={onFiles} className="link">
               sube una o varias notas
             </button>{" "}
-            en Word, PDF o TXT. También puedes arrastrarlas hasta aquí.
+            en Word, PDF o TXT. También puedes arrastrarlas hasta aquí. Se guarda solo en este
+            navegador.
           </p>
         </div>
       )}

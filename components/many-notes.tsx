@@ -3,13 +3,14 @@
 import { Fragment } from "react";
 import { GROUPS } from "@/lib/entities";
 import type { Note } from "@/lib/types";
+import { DateField, EpisodeField } from "./episode-date";
 import { Name } from "./value";
 
 type Props = {
   notes: Note[];
   onOpen: (id: number) => void;
   onEdit: (id: number, change: Partial<Note>) => void;
-  onRemove: (id: number) => void;
+  onRemove: (ids: number[]) => void;
 };
 
 const field =
@@ -53,7 +54,7 @@ export default function ManyNotes({ notes, onOpen, onEdit, onRemove }: Props) {
                   {!note.sample && (
                     <button
                       type="button"
-                      onClick={() => onRemove(note.id)}
+                      onClick={() => onRemove([note.id])}
                       aria-label={`Quitar ${note.name}`}
                       className="text-soft hover:text-ink text-[14px] underline underline-offset-2"
                     >
@@ -61,21 +62,9 @@ export default function ManyNotes({ notes, onOpen, onEdit, onRemove }: Props) {
                     </button>
                   )}
                 </span>
-                <span className="mt-1.5 flex gap-3 text-[14px]">
-                  <input
-                    aria-label="Episodio"
-                    value={note.episode}
-                    onChange={(e) => onEdit(note.id, { episode: e.target.value })}
-                    placeholder="Episodio"
-                    className={`${field} w-24 flex-1`}
-                  />
-                  <input
-                    aria-label="Fecha"
-                    type="date"
-                    value={note.date}
-                    onChange={(e) => onEdit(note.id, { date: e.target.value })}
-                    className={`${field} ${note.date ? "" : "text-soft"}`}
-                  />
+                <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[14px]">
+                  <EpisodeField note={note} onEdit={onEdit} className={`${field} w-20 flex-1`} />
+                  <DateField note={note} onEdit={onEdit} className={field} />
                 </span>
               </th>
             ))}

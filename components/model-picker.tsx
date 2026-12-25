@@ -23,33 +23,7 @@ function CodeLink() {
   );
 }
 
-/** Under the list of notes: the models that can read them, one click away. */
-export function ModelList({ model, onChange }: Props) {
-  return (
-    <section aria-label="Modelo" className="shrink-0 pb-4">
-      <h2 className="text-soft px-6 pt-4 pb-1.5 text-[14px]">Modelo que lee la nota</h2>
-      {MODELS.filter(isAvailable).map((m) => (
-        <button
-          key={m.id}
-          type="button"
-          title={m.about}
-          aria-pressed={m.id === model}
-          onClick={() => onChange(m.id)}
-          className="side-row py-1.5 text-[16px] font-[540]"
-        >
-          {m.name}
-        </button>
-      ))}
-      {missing.length > 0 && (
-        <p className="text-soft pt-2 pr-3 pl-6 text-[13.5px] leading-snug [@media(max-height:760px)]:hidden">
-          Hay otros {missing.length} que necesitan un servidor propio. Están en el <CodeLink />.
-        </p>
-      )}
-    </section>
-  );
-}
-
-/** The same choice as a menu, for narrow screens. */
+/** The models that can read the notes. */
 export default function ModelPicker({ model, onChange }: Props) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -67,14 +41,15 @@ export default function ModelPicker({ model, onChange }: Props) {
   }, [open]);
 
   return (
-    <div ref={box} className="relative flex xl:hidden">
+    <div ref={box} className="relative flex">
       <button
         type="button"
-        className="tab flex items-center gap-1.5 max-sm:px-2"
+        aria-label="Modelo"
+        className="button button-bar flex items-center gap-2 self-center max-sm:px-3"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        <span className="max-sm:hidden">Modelo</span>
+        <span className="font-[400] opacity-85 max-sm:hidden">Modelo</span>
         {MODELS.find((m) => m.id === model)?.name}
         <Caret />
       </button>

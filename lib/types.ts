@@ -14,6 +14,7 @@ export type Note = {
   name: string;
   text: string;
   episode: string;
+  /** Day and time, such as "2026-03-02T08:00". */
   date: string;
   sample: boolean;
   /** Null until the model has read it. */

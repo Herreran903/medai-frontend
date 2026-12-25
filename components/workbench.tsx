@@ -4,40 +4,42 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { downloadExcel } from "@/lib/files/excel";
 import { ACCEPTED, readNoteFile } from "@/lib/files/read";
 import { readNote, type ModelId } from "@/lib/models";
+import {
+  byEpisode,
+  createNote,
+  isUsed,
+  lastNumber,
+  loadNotes,
+  onNotesChanged,
+  saveNotes,
+} from "@/lib/notes";
 import { SAMPLES } from "@/lib/samples";
 import { shiftEntities } from "@/lib/shift";
 import type { Entity, Note } from "@/lib/types";
 import DataTable from "./data-table";
 import Logo from "./logo";
+import { DateField, EpisodeField } from "./episode-date";
 import ManyNotes from "./many-notes";
-import ModelPicker, { ModelList } from "./model-picker";
+import ModelPicker, { Caret } from "./model-picker";
 import Monitor from "./monitor";
+import NewNotes from "./new-notes";
 import NoteList, { NoteBar } from "./note-list";
 import NoteSheet from "./note-sheet";
 import ViewSwitch, { type View } from "./view-switch";
 
-const note = (id: number, name: string, text: string, sample = false): Note => ({
+const EXAMPLES: Note[] = SAMPLES.map((sample, id) => ({
+  ...sample,
   id,
-  name,
-  text,
-  episode: "",
-  date: "",
-  sample,
+  sample: true,
   entities: null,
-});
+}));
 
-const EXAMPLES = SAMPLES.map((s, i) => note(i, s.name, s.text, true));
-
-/** Notes without a name are numbered after the last one. */
-const lastNumber = (notes: Note[]) =>
-  Math.max(0, ...notes.map((n) => Number(/^Nota (\d+)$/.exec(n.name)?.[1] ?? 0)));
+const field =
+  "text-ink border-line focus:border-ink w-full min-w-0 border-b bg-transparent pb-0.5 font-[540] outline-none";
 
 /** The bar and the page share their columns, so each control sits above what it changes. */
 const columns =
   "lg:grid-cols-[minmax(340px,.5fr)_minmax(0,1fr)] xl:grid-cols-[232px_minmax(340px,.46fr)_minmax(0,1fr)]";
-
-/** A new note that was left empty goes away by itself. */
-const isUsed = (n: Note) => n.sample || n.text.trim() !== "";
 
 export default function Workbench() {
   const [view, setView] = useState<View>("monitor");
@@ -48,15 +50,25 @@ export default function Workbench() {
   const [activeType, setActiveType] = useState<string | null>(null);
   const [focus, setFocus] = useState<{ entity: Entity; turn: number } | null>(null);
   const [dropping, setDropping] = useState(false);
+  /** Notes that came together and may still need an episode and a date. */
+  const [arrived, setArrived] = useState<number[]>([]);
+  /** The episode being compared, or all of them. */
+  const [episode, setEpisode] = useState<string | null>(null);
+  const [removed, setRemoved] = useState<Note[]>([]);
+  const [full, setFull] = useState(false);
   const files = useRef<HTMLInputElement>(null);
   const typing = useRef(false);
   const asked = useRef(new Map<number, string>());
-  const nextId = useRef(EXAMPLES.length);
+  const lastId = useRef(0);
 
   const open = notes.find((n) => n.id === openId) ?? notes[0];
   const entities = open.entities ?? [];
   const own = notes.filter((n) => !n.sample && isUsed(n));
-  const compared = own.length ? own : notes.filter((n) => n.sample);
+  const episodes = byEpisode(own);
+  const shown = episodes.filter((e) => e.episode === episode);
+  const compared = own.length
+    ? (shown.length ? shown : episodes).flatMap((e) => e.notes)
+    : notes.filter((n) => n.sample);
 
   const edit = useCallback((id: number, change: Partial<Note>) => {
     setNotes((now) =>
@@ -72,6 +84,36 @@ export default function Workbench() {
       })
     );
   }, []);
+
+  // The notes of the last visit, and later the changes made in other tabs.
+  useEffect(() => {
+    const saved = loadNotes();
+    if (saved.length) {
+      setNotes([...saved, ...EXAMPLES]);
+      setOpenId(Math.max(...saved.map((n) => n.id)));
+    }
+    return onNotesChanged((incoming) =>
+      setNotes((now) => [
+        ...now.filter((n) => !isUsed(n)),
+        ...incoming.map((n) => {
+          const known = now.find((k) => k.id === n.id);
+          return known?.text === n.text ? { ...n, entities: known.entities } : n;
+        }),
+        ...now.filter((n) => n.sample),
+      ])
+    );
+  }, []);
+
+  useEffect(() => {
+    // Before the saved notes arrive there is nothing to save.
+    if (notes !== EXAMPLES) setFull(!saveNotes(notes));
+  }, [notes]);
+
+  useEffect(() => {
+    if (!removed.length) return;
+    const forget = setTimeout(() => setRemoved([]), 8000);
+    return () => clearTimeout(forget);
+  }, [removed]);
 
   // Reads whatever has changed. The open note goes first, and while someone types it waits for
   // the last key.
@@ -102,12 +144,17 @@ export default function Workbench() {
     setOpenId(id);
     setFocus(null);
     setProblems([]);
+    setArrived([]);
     setView((now) => (now === "comparar" ? "monitor" : now));
   }, []);
 
   /** Puts new notes on top of the list. Without a name they are numbered. */
   const add = useCallback((incoming: { name?: string; text: string }[]) => {
-    const added = incoming.map(({ name, text }) => note(nextId.current++, name ?? "", text));
+    // The time makes the number different in every tab.
+    lastId.current = Math.max(lastId.current + incoming.length, Date.now());
+    const added = incoming.map(({ name, text }, i) =>
+      createNote(lastId.current - i, name ?? "", text)
+    );
     setNotes((now) => {
       const kept = now.filter(isUsed);
       const first = lastNumber(kept) + 1;
@@ -116,6 +163,8 @@ export default function Workbench() {
     setOpenId(added[0].id);
     setFocus(null);
     setProblems([]);
+    setEpisode(null);
+    setArrived(added.length > 1 ? added.map((n) => n.id) : []);
     setView((now) => (added.length > 1 ? "comparar" : now === "comparar" ? "monitor" : now));
   }, []);
 
@@ -125,10 +174,16 @@ export default function Workbench() {
     else add([{ text: "" }]);
   };
 
-  const remove = (id: number) => {
-    const left = notes.filter((n) => n.id !== id);
+  const remove = (ids: number[]) => {
+    const left = notes.filter((n) => !ids.includes(n.id));
     setNotes(left);
-    if (id === openId) setOpenId(left[0].id);
+    setRemoved(notes.filter((n) => ids.includes(n.id) && isUsed(n)));
+    if (ids.includes(openId)) setOpenId(left[0].id);
+  };
+
+  const undo = () => {
+    setNotes((now) => [...removed, ...now]);
+    setRemoved([]);
   };
 
   const take = useCallback(
@@ -192,6 +247,7 @@ export default function Workbench() {
   const ready = (view === "comparar" ? compared : [open]).filter((n) => n.entities?.length);
   const pickFiles = () => files.current?.click();
   const comparing = view === "comparar";
+  const filing = notes.filter((n) => arrived.includes(n.id));
   const list = {
     notes,
     open: comparing ? null : open.id,
@@ -199,7 +255,11 @@ export default function Workbench() {
     onNew: create,
     onFiles: pickFiles,
   };
-  const alerts = [...problems, ...(!comparing && open.error ? [open.error] : [])];
+  const alerts = [
+    ...problems,
+    ...(full ? ["No queda espacio en este navegador y la última nota no se guardó."] : []),
+    ...(!comparing && open.error ? [open.error] : []),
+  ];
 
   return (
     <div
@@ -223,17 +283,25 @@ export default function Workbench() {
           <Logo />
         </h1>
         <div className="contents lg:flex">
-          <ViewSwitch view={view} onChange={setView} />
-          <div className="flex items-stretch pr-5 max-sm:pr-4 lg:ml-auto">
+          <ViewSwitch
+            view={view}
+            onChange={(next) => {
+              setView(next);
+              setArrived([]);
+            }}
+          />
+          <div className="flex items-stretch gap-2 pr-5 max-sm:pr-4 lg:ml-auto">
             <ModelPicker model={model} onChange={setModel} />
             <button
               type="button"
               disabled={!ready.length}
               onClick={() => downloadExcel(ready.map((n) => ({ ...n, entities: n.entities! })))}
-              className="button button-bar self-center max-xl:ml-2 max-sm:ml-0 max-sm:px-3"
-              title={comparing ? "Todas las notas" : "Solo esta nota"}
+              aria-label="Descargar en Excel"
+              title={comparing ? "Descargar todas estas notas" : "Descargar esta nota"}
+              className="button button-bar flex items-center gap-2 self-center max-sm:px-3"
             >
-              Descargar<span className="max-sm:hidden"> en Excel</span>
+              <DownloadMark />
+              Excel
             </button>
           </div>
         </div>
@@ -258,10 +326,13 @@ export default function Workbench() {
           comparing ? "xl:grid-cols-[232px_minmax(0,1fr)]" : columns
         }`}
       >
-        <NoteList {...list} onRemove={remove}>
-          <ModelList model={model} onChange={setModel} />
-        </NoteList>
-        {comparing ? (
+        <NoteList {...list} onRemove={remove} />
+        {comparing && filing.length > 0 ? (
+          <section aria-label="Notas nuevas" className="flex min-h-0 flex-col">
+            <Alerts items={alerts} />
+            <NewNotes notes={filing} onEdit={edit} onDone={() => setArrived([])} />
+          </section>
+        ) : comparing ? (
           <section aria-label="Comparación de notas" className="flex min-h-0 flex-col">
             {own.length < 2 && (
               <p className="bg-screen shrink-0 px-8 pt-4 text-[16px] leading-snug max-sm:px-5">
@@ -271,6 +342,26 @@ export default function Workbench() {
                 </button>{" "}
                 y quedan una al lado de la otra.
               </p>
+            )}
+            {episodes.length > 1 && (
+              <label className="bg-screen flex shrink-0 items-center gap-3 px-8 pt-4 text-[16px] max-sm:px-5">
+                Episodio
+                <span className="relative">
+                  <select
+                    value={shown.length ? episode! : "*"}
+                    onChange={(e) => setEpisode(e.target.value === "*" ? null : e.target.value)}
+                    className="bg-paper h-9 max-w-64 appearance-none truncate rounded-[3px] pr-9 pl-3 font-[540]"
+                  >
+                    <option value="*">Todos</option>
+                    {episodes.map((e) => (
+                      <option key={e.episode} value={e.episode}>
+                        {e.episode || "Sin número"}
+                      </option>
+                    ))}
+                  </select>
+                  <Caret className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2" />
+                </span>
+              </label>
             )}
             <Alerts items={alerts} />
             <ManyNotes notes={compared} onOpen={show} onEdit={edit} onRemove={remove} />
@@ -282,24 +373,14 @@ export default function Workbench() {
                 <h2 className="mb-1.5 truncate text-[20px] leading-tight font-[560] max-xl:sr-only">
                   {open.name}
                 </h2>
-                <div className="flex gap-6 text-[15px]">
-                  <label className="text-soft flex min-w-0 flex-1 items-baseline gap-2">
+                <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-[15px]">
+                  <label className="text-soft flex min-w-40 flex-1 items-baseline gap-2">
                     Episodio
-                    <input
-                      value={open.episode}
-                      onChange={(e) => edit(open.id, { episode: e.target.value })}
-                      placeholder="––"
-                      className="text-ink placeholder:text-soft/60 w-full min-w-0 bg-transparent font-[560] outline-none placeholder:font-[400]"
-                    />
+                    <EpisodeField note={open} onEdit={edit} className={field} />
                   </label>
                   <label className="text-soft flex items-baseline gap-2">
                     Fecha
-                    <input
-                      type="date"
-                      value={open.date}
-                      onChange={(e) => edit(open.id, { date: e.target.value })}
-                      className={`bg-transparent outline-none ${open.date ? "text-ink font-[560]" : "text-soft/70"}`}
-                    />
+                    <DateField note={open} onEdit={edit} className={field} />
                   </label>
                 </div>
               </div>
@@ -338,12 +419,39 @@ export default function Workbench() {
         )}
       </main>
 
+      {removed.length > 0 && (
+        <div
+          role="status"
+          className="bg-ink fixed bottom-6 left-1/2 z-40 flex -translate-x-1/2 gap-5 rounded-[3px] px-5 py-3 text-[16px] whitespace-nowrap text-white"
+        >
+          {removed.length > 1 ? `Quitaste ${removed.length} notas` : `Quitaste ${removed[0].name}`}
+          <button type="button" onClick={undo} className="link">
+            Deshacer
+          </button>
+        </div>
+      )}
+
       {dropping && (
         <div className="bg-screen/95 text-ink pointer-events-none fixed inset-0 z-40 grid place-items-center text-[28px] font-[500]">
           Suelta las notas
         </div>
       )}
     </div>
+  );
+}
+
+function DownloadMark() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      width="16"
+      aria-hidden
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <path d="M8 1v9M3.8 6 8 10.2 12.2 6M1.5 11v3.5h13V11" />
+    </svg>
   );
 }
 
