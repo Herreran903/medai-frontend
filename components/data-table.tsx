@@ -60,26 +60,26 @@ export default function DataTable({ entities, activeType, onActive, onFind }: Pr
                       <th
                         scope="rowgroup"
                         rowSpan={group.items.length}
-                        className="w-28 border-b-4 border-white bg-(--mark)/70 py-1.5 pr-3 pl-6 text-left align-top text-[15px] font-[660] text-(--deep) max-sm:w-3 max-sm:p-0 max-sm:text-[0px]"
+                        className="w-28 border-b-4 border-white bg-(--mark)/70 py-1.5 pr-3 pl-6 text-left align-top text-[14px] font-[660] text-(--deep) max-sm:w-3 max-sm:p-0 max-sm:text-[0px]"
                       >
                         {group.title}
                       </th>
                     )}
                     <th
                       scope="row"
-                      className={`${cell} text-left text-[15px] font-[600] whitespace-nowrap`}
+                      className={`${cell} text-left text-[14px] font-[600] whitespace-nowrap`}
                     >
                       {long ? (
                         <span className="sm:hidden">{item.name}</span>
                       ) : (
                         <Name>{item.name}</Name>
                       )}
-                      <span className="text-soft block text-[13px] leading-tight font-normal whitespace-normal sm:hidden">
+                      <span className="text-soft block text-[14px] leading-tight font-normal whitespace-normal sm:hidden">
                         {item.means}
                       </span>
                     </th>
                     <td className={`${cell} text-[14px] leading-[17px] max-sm:hidden`}>
-                      {item.full !== item.name && (
+                      {item.full !== item.name && !item.means.startsWith(item.full) && (
                         <b className="font-[600]">
                           <Name>{item.full}</Name>.{" "}
                         </b>
@@ -116,7 +116,7 @@ export default function DataTable({ entities, activeType, onActive, onFind }: Pr
                               {first.map((e) => e.code ?? e.text).join(", ")}
                             </span>
                             {item.unit && (
-                              <span className="text-soft text-[13px]">
+                              <span className="text-soft text-[14px]">
                                 {" "}
                                 <Name>{item.unit}</Name>
                               </span>

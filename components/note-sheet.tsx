@@ -14,7 +14,6 @@ type Props = {
   onActive: (type: string | null) => void;
   onChange: (text: string) => void;
   onPaste: () => void;
-  onFiles: () => void;
 };
 
 /**
@@ -30,7 +29,6 @@ export default function NoteSheet({
   onActive,
   onChange,
   onPaste,
-  onFiles,
 }: Props) {
   const page = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
@@ -97,7 +95,7 @@ export default function NoteSheet({
   return (
     <div
       ref={page}
-      className={`thin-scroll relative min-h-0 flex-1 overflow-y-auto text-[17px] leading-[30px] ${text ? "max-sm:min-h-72" : "max-lg:min-h-[240px]"}`}
+      className={`thin-scroll relative min-h-0 flex-1 overflow-y-auto text-[16px] leading-[28px] ${text ? "max-sm:min-h-72" : "max-lg:min-h-[240px]"}`}
       onPointerMove={point}
       onPointerLeave={() => {
         setTag(null);
@@ -124,19 +122,16 @@ export default function NoteSheet({
             Pegar lo copiado
           </button>
           <p className="mt-5 max-w-[36ch]">
-            O{" "}
-            <button type="button" onClick={onFiles} className="link">
-              sube una o varias notas
-            </button>{" "}
-            en Word, PDF o TXT. También puedes arrastrarlas hasta aquí. Se guarda solo en este
-            navegador.
+            También se puede arrastrar un archivo hasta aquí.
+            {/* The side list says it on a wide window. */}
+            <span className="xl:hidden"> La nota se guarda solo en este navegador.</span>
           </p>
         </div>
       )}
       {tag && info && (
         <span
           data-group={info.group}
-          className="pointer-events-none absolute z-10 -translate-y-full bg-(--deep) px-2 py-0.5 text-[13px] leading-snug whitespace-nowrap text-white"
+          className="pointer-events-none absolute z-10 -translate-y-full bg-(--deep) px-2 py-0.5 text-[14px] leading-snug whitespace-nowrap text-white"
           style={{ left: Math.max(tag.x, 8), top: tag.y - 5 }}
         >
           {info.full}

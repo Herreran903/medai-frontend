@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import { byEpisode, showDate } from "@/lib/notes";
+import { byEpisode, isUsed, showDate } from "@/lib/notes";
 import type { Note } from "@/lib/types";
 import { Caret } from "./model-picker";
 
@@ -60,7 +60,7 @@ export default function NoteList({ notes, open, onOpen, onNew, onFiles, onRemove
         <button type="button" onClick={onFiles} className="button button-soft">
           Subir varias notas
         </button>
-        <p className="text-soft px-2 text-[13.5px]">En Word, PDF o TXT</p>
+        <p className="text-soft px-2 text-[14px]">En Word, PDF o TXT</p>
       </div>
       <div className="thin-scroll min-h-0 flex-1 overflow-y-auto pb-4">
         <section aria-labelledby="own-notes">
@@ -84,8 +84,8 @@ export default function NoteList({ notes, open, onOpen, onNew, onFiles, onRemove
               <ul>{notes.map(row)}</ul>
             </Fragment>
           ))}
-          {!own.length && (
-            <p className="text-soft px-6 text-[14px] leading-snug">
+          {!own.some(isUsed) && (
+            <p className="text-soft px-6 pt-1 text-[14px] leading-snug">
               Se guardan aquí, solo en este navegador.
             </p>
           )}

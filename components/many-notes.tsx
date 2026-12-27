@@ -79,7 +79,7 @@ export default function ManyNotes({ notes, onOpen, onEdit, onRemove }: Props) {
                     <th
                       scope="rowgroup"
                       rowSpan={group.items.length}
-                      className="sticky left-0 z-10 w-40 min-w-40 border-b-4 border-white bg-(--mark)/70 py-1.5 pr-3 pl-8 text-left align-top text-[15px] font-[660] text-(--deep) max-sm:static max-sm:w-3 max-sm:min-w-3 max-sm:p-0 max-sm:text-[0px]"
+                      className="sticky left-0 z-10 w-40 min-w-40 border-b-4 border-white bg-(--mark)/70 py-1.5 pr-3 pl-8 text-left align-top text-[14px] font-[660] text-(--deep) max-sm:static max-sm:w-3 max-sm:min-w-3 max-sm:p-0 max-sm:text-[0px]"
                     >
                       {group.title}
                     </th>
@@ -87,7 +87,7 @@ export default function ManyNotes({ notes, onOpen, onEdit, onRemove }: Props) {
                   <th
                     scope="row"
                     title={item.means}
-                    className="border-line/70 bg-paper sticky left-40 z-10 w-40 min-w-40 border-b px-4 py-[.3vh] text-left text-[15px] font-[560] whitespace-nowrap max-sm:left-0 max-sm:w-36 max-sm:min-w-36 max-sm:px-3"
+                    className="border-line/70 bg-paper sticky left-40 z-10 w-40 min-w-40 border-b px-4 py-[.3vh] text-left text-[14px] font-[560] whitespace-nowrap max-sm:left-0 max-sm:w-36 max-sm:min-w-36 max-sm:px-3"
                   >
                     {item.type === "DX" ? (
                       <span className="sm:hidden">{item.name}</span>
@@ -95,7 +95,7 @@ export default function ManyNotes({ notes, onOpen, onEdit, onRemove }: Props) {
                       <Name>{item.name}</Name>
                     )}{" "}
                     {item.unit && (
-                      <span className="text-soft text-[13px] font-normal">
+                      <span className="text-soft text-[14px] font-normal">
                         <Name>{item.unit}</Name>
                       </span>
                     )}
@@ -110,7 +110,7 @@ export default function ManyNotes({ notes, onOpen, onEdit, onRemove }: Props) {
                         <td
                           key={note.id}
                           rowSpan={99}
-                          className="px-4 py-3 align-top text-[15px] text-[#ab4335]"
+                          className="px-4 py-3 align-top text-[14px] text-[#ab4335]"
                         >
                           {note.error}
                         </td>
@@ -118,7 +118,7 @@ export default function ManyNotes({ notes, onOpen, onEdit, onRemove }: Props) {
                     ) : (
                       <td
                         key={note.id}
-                        className={`border-line/70 border-b px-4 py-[.3vh] align-top leading-snug group-hover/row:bg-(--mark)/40 ${item.type === "DX" ? "text-[15px] first-letter:uppercase" : "text-[17px] font-[640]"} ${values(note, item.type).length ? "" : "text-line"}`}
+                        className={`border-line/70 border-b px-4 py-[.3vh] align-top leading-snug group-hover/row:bg-(--mark)/40 ${item.type === "DX" ? "text-[14px] first-letter:uppercase" : "text-[16px] font-[640]"} ${values(note, item.type).length ? "" : "text-line"}`}
                       >
                         {note.entities ? (
                           values(note, item.type).join(", ") || "––"

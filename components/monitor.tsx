@@ -125,7 +125,7 @@ export default function Monitor({ entities, ...events }: Props) {
           >
             Diagnóstico
           </b>
-          <p className="line-clamp-2 text-[17px] leading-snug font-[560] first-letter:uppercase [@media(min-height:800px)]:line-clamp-3">
+          <p className="line-clamp-2 text-[16px] leading-snug font-[560] first-letter:uppercase [@media(min-height:800px)]:line-clamp-3">
             {diagnoses.length ? diagnoses.join(", ") : <span className="text-[#9db4c0]">––</span>}
           </p>
         </div>

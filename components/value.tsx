@@ -59,7 +59,7 @@ export default function Value({
       onClick={() => onPick(type)}
       className="block min-w-0 self-start text-left tabular-nums"
     >
-      <span className="text-soft block truncate text-[13.5px] leading-snug">
+      <span className="text-soft block truncate text-[14px] leading-snug">
         <b className={`font-[620] ${last ? "text-(--deep)" : "opacity-60"}`}>
           <Name>{info.name}</Name>
         </b>{" "}
@@ -71,7 +71,7 @@ export default function Value({
         {value ?? "––"}
       </span>
       {!plain && (
-        <span className="text-soft mt-[.25vh] block text-[13px] leading-[1.15]">
+        <span className="text-soft mt-[.25vh] block text-[14px] leading-[1.15]">
           <Name>{info.short}</Name>
         </span>
       )}

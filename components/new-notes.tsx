@@ -22,7 +22,7 @@ export default function NewNotes({ notes, onEdit, onDone }: Props) {
   return (
     <div className="bg-screen thin-scroll min-h-0 flex-1 overflow-y-auto px-8 py-7 max-sm:px-5">
       <div className="max-w-[860px]">
-        <h2 className="text-[22px] leading-tight font-[560]">¿De qué episodio es cada nota?</h2>
+        <h2 className="text-[20px] leading-tight font-[560]">¿De qué episodio es cada nota?</h2>
         <div className={`${row} text-soft mt-5 pb-2 text-[14px] max-sm:hidden`} aria-hidden>
           <span>Nota</span>
           <span>Episodio</span>
@@ -51,7 +51,7 @@ export default function NewNotes({ notes, onEdit, onDone }: Props) {
             </button>
           )}
           <p className="text-soft">
-            También puedes llenarlo después. Las notas se guardan solo en este navegador.
+            Se puede llenar después. Las notas se guardan solo en este navegador.
           </p>
         </div>
       </div>

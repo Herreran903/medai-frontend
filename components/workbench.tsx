@@ -338,15 +338,6 @@ export default function Workbench() {
           </section>
         ) : comparing ? (
           <section aria-label="Comparación de notas" className="flex min-h-0 flex-col">
-            {own.length < 2 && (
-              <p className="bg-screen shrink-0 px-8 pt-4 text-[16px] leading-snug max-sm:px-5">
-                {own.length ? "Aquí solo hay una nota. " : "Estas son las de ejemplo. "}
-                <button type="button" onClick={pickFiles} className="link">
-                  {own.length ? "Sube más" : "Sube varias tuyas"}
-                </button>{" "}
-                y quedan una al lado de la otra.
-              </p>
-            )}
             {episodes.length > 1 && (
               <label className="bg-screen flex shrink-0 items-center gap-3 px-8 pt-4 text-[16px] max-sm:px-5">
                 Episodio
@@ -377,7 +368,7 @@ export default function Workbench() {
                 <h2 className="mb-1.5 truncate text-[20px] leading-tight font-[560] max-xl:sr-only">
                   {open.name}
                 </h2>
-                <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-[15px]">
+                <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-[14px]">
                   <label className="text-soft flex min-w-40 flex-1 items-baseline gap-2">
                     Episodio
                     <EpisodeField note={open} onEdit={edit} className={field} />
@@ -401,7 +392,6 @@ export default function Workbench() {
                   edit(open.id, { text });
                 }}
                 onPaste={paste}
-                onFiles={pickFiles}
               />
             </section>
             {view === "monitor" ? (
@@ -464,7 +454,7 @@ function Alerts({ items }: { items: string[] }) {
   return (
     <div
       role="alert"
-      className="mx-8 my-3 shrink-0 space-y-1 text-[15px] leading-snug font-[560] text-[#a33a2c] max-sm:mx-5"
+      className="mx-8 my-3 shrink-0 space-y-1 text-[14px] leading-snug font-[560] text-[#a33a2c] max-sm:mx-5"
     >
       {items.map((text) => (
         <p key={text}>{text}</p>

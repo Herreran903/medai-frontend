@@ -73,8 +73,7 @@ export default function ModelPicker({ model, onChange }: Props) {
           ))}
           {missing.length > 0 && (
             <p className="text-soft px-5 pt-1.5 pb-2 text-[14px] leading-snug">
-              Los modelos en gris necesitan un servidor propio. Puedes correrlos con el <CodeLink />
-              .
+              Los modelos en gris necesitan un servidor propio. Están en el <CodeLink />.
             </p>
           )}
         </div>
