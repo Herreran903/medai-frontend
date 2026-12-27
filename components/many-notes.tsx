@@ -63,7 +63,11 @@ export default function ManyNotes({ notes, onOpen, onEdit, onRemove }: Props) {
                   )}
                 </span>
                 <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[14px]">
-                  <EpisodeField note={note} onEdit={onEdit} className={`${field} w-20 flex-1`} />
+                  <EpisodeField
+                    note={note}
+                    onEdit={onEdit}
+                    className={`${field} min-w-20 flex-1`}
+                  />
                   <DateField note={note} onEdit={onEdit} className={field} />
                 </span>
               </th>
